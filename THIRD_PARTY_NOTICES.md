@@ -27,4 +27,9 @@ person downloads each model and accepts its license with its owner. The parts be
 | Drama-3 runtime (ShugoAI audio.cpp V4 build) | Apache-2.0; its CUDA DLLs: NVIDIA EULA |
 | ONNX Runtime (via the `ort` crate) | MIT |
 | FFmpeg (installed by the user) | LGPL-2.1+ / GPL depending on the build |
+| Anuphan, Mali fonts (Cadson Demak) | SIL Open Font License 1.1 (texts in `ui/fonts/`) |
 | Tauri, Yew, serde, reqwest, hound, realfft, zip, sha2, clap and the other Rust crates in `Cargo.lock` | MIT and/or Apache-2.0 |
+
+## Brand
+
+The INGODSTUDIO logo, the GODO mascot and the app icon belong to INGODSTUDIO. They are not covered by the source license; do not use them for other products.

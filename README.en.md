@@ -16,6 +16,10 @@ A local audio studio: everything runs on your own machine (Rust + Tauri 2 + Yew,
 
 All jobs share one queue and run one at a time, one model in memory, never loaded twice. The Models folder can be shared with INGODVDO.
 
+## Download
+
+Windows 10/11 x64: [INGODAUDIO_0.1.0_x64-setup.exe](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/latest) · Manual: [English](docs/MANUAL.en.md) · [ไทย](docs/MANUAL.th.md)
+
 ## Models
 
 Every Hugging Face link and where each file goes: [manual, sections 7–8](docs/MANUAL.en.md#7-models-you-download-yourself-drama-3-yue2),
@@ -31,7 +35,7 @@ rustup target add wasm32-unknown-unknown
 cargo install trunk tauri-cli
 cargo test                                   # dry tests (no models needed)
 cargo build -p ingodaudio-cli --release      # the ingodaudio command
-cargo tauri build --config src-tauri/tauri.conf.json   # Windows installer (NSIS)
+cd src-tauri; cargo tauri build   # Windows installer (NSIS)
 ```
 
 Real-file tests and measured times: [docs/TESTS.md](docs/TESTS.md) · plan and model choices: [docs/PLAN.md](docs/PLAN.md), [docs/MODELS.md](docs/MODELS.md) (Thai)

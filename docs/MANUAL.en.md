@@ -20,6 +20,7 @@ jobs that use the same model run one after another.
 
 ## 1. Install
 
+1. Download `INGODAUDIO_0.1.0_x64-setup.exe` from the [Releases page](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/latest) and run it (per-user install, no admin rights, Thai or English; the `ingodaudio.exe` command comes in the same folder).
 1. Install **FFmpeg** so that `ffmpeg` is on PATH (or enter the path of `ffmpeg.exe` in Settings).
 2. Open INGODAUDIO → **⚙ Settings & Models**.
 3. Set the **Models** folder (if you have INGODVDO, point to the same Models folder: files already there are used, never

@@ -16,6 +16,10 @@
 
 งานทั้งหมดเข้าคิวเดียว ทำทีละงาน โมเดลอยู่ในหน่วยความจำทีละตัว ไม่โหลดซ้ำ โฟลเดอร์ Models ใช้ร่วมกับ INGODVDO ได้
 
+## ดาวน์โหลดแอป
+
+Windows 10/11 x64: [INGODAUDIO_0.1.0_x64-setup.exe](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/latest) · คู่มือ: [ไทย](docs/MANUAL.th.md) · [English](docs/MANUAL.en.md)
+
 ## ดาวน์โหลดโมเดล
 
 ตารางลิงก์ Hugging Face ทุกตัว พร้อมที่วางไฟล์: [คู่มือ ข้อ 7–8](docs/MANUAL.th.md#7-โมเดลที่ต้องโหลดเอง-drama-3-yue2)
@@ -30,7 +34,7 @@ rustup target add wasm32-unknown-unknown
 cargo install trunk tauri-cli
 cargo test                                   # dry tests (ไม่ต้องมีโมเดล)
 cargo build -p ingodaudio-cli --release      # คำสั่ง ingodaudio
-cargo tauri build --config src-tauri/tauri.conf.json   # ตัวติดตั้ง Windows (NSIS)
+cd src-tauri; cargo tauri build              # ตัวติดตั้ง Windows (NSIS) ใน target/release/bundle/nsis
 ```
 
 เทสต์กับไฟล์จริงและผลที่วัดได้: [docs/TESTS.md](docs/TESTS.md) · แผนและเหตุผลที่เลือกโมเดล: [docs/PLAN.md](docs/PLAN.md), [docs/MODELS.md](docs/MODELS.md)

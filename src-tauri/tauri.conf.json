@@ -4,8 +4,7 @@
   "version": "0.1.0",
   "identifier": "com.ingodstudio.ingodaudio",
   "build": {
-    "frontendDist": "../ui/dist",
-    "beforeBuildCommand": "trunk build --release --config ../ui/Trunk.toml"
+    "frontendDist": "../ui/dist"
   },
   "app": {
     "withGlobalTauri": true,
@@ -46,7 +45,22 @@
     "publisher": "INGODSTUDIO",
     "licenseFile": "../LICENSE",
     "shortDescription": "Local audio studio: transcribe, subtitles, character voices, songs, BGM, SFX",
-    "externalBin": []
-  },
-  "mainBinaryName": "INGODAUDIO"
+    "externalBin": [],
+    "windows": {
+      "nsis": {
+        "languages": [
+          "Thai",
+          "English"
+        ],
+        "displayLanguageSelector": true,
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "customLanguageFiles": {
+          "Thai": "windows/Thai.nsh"
+        }
+      }
+    },
+    "copyright": "© 2026 INGODSTUDIO",
+    "category": "Music"
+  }
 }

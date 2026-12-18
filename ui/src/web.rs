@@ -112,6 +112,46 @@ fn reveal(path: String) -> Callback<MouseEvent> {
     })
 }
 
+
+/// Line icons drawn for INGODAUDIO (24×24, stroke only), in the INGODVDO style.
+fn ic(name: &str) -> Html {
+    let body = match name {
+        "captions" => html! {<><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10.5h4M13.5 10.5H17M7 14.5h6.5M16 14.5h1"/></>},
+        "mic" => html! {<><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5M9 20.5h6"/></>},
+        "note" => html! {<><path d="M9 17.5V5.8l10-2.3v11.7"/><circle cx="6.6" cy="17.6" r="2.4"/><circle cx="16.6" cy="15.3" r="2.4"/></>},
+        "spark" => html! {<path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.8 2.8M15.2 15.2 18 18M6 18l2.8-2.8M15.2 8.8 18 6"/>},
+        "library" => html! {<><rect x="3.5" y="4.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.6"/>
+            <rect x="3.5" y="14" width="7" height="5.5" rx="1.6"/><rect x="13.5" y="14" width="7" height="5.5" rx="1.6"/></>},
+        "settings" => html! {<><path d="M4 6.5h9.5M18.5 6.5H20M4 12h2.5M11.5 12H20M4 17.5h11M19.5 17.5h.5"/>
+            <circle cx="16" cy="6.5" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17.2" cy="17.5" r="2.2"/></>},
+        "queue" => html! {<><path d="M9 6.5h11M9 12h11M9 17.5h7"/><circle cx="5" cy="6.5" r="1.1"/><circle cx="5" cy="12" r="1.1"/><circle cx="5" cy="17.5" r="1.1"/></>},
+        "file" => html! {<><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M12 17.5v-6M9.5 14 12 11.5l2.5 2.5"/></>},
+        "folder" => html! {<path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2.2h7.2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>},
+        "trash" => html! {<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/>},
+        "star" => html! {<path class="fill" d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/>},
+        "close" => html! {<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>},
+        "external" => html! {<path d="M14 4.5h5.5V10M19.5 4.5 11 13M17 14v4.5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1H10"/>},
+        "check" => html! {<path d="M5 12.5l4.5 4.5L19 7.5"/>},
+        "refresh" => html! {<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4.2h-4.2"/>},
+        "plus" => html! {<path d="M12 5v14M5 12h14"/>},
+        "pulse" => html! {<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>},
+        "split" => html! {<path d="M3.5 12h5l3.5-6h8.5M8.5 12l3.5 6h8.5M18 3.5 20.5 6 18 8.5M18 15.5l2.5 2.5-2.5 2.5"/>},
+        "wand" => html! {<path d="M4.5 19.5 15 9M13 5V3M17 7h2M16.5 4.5 18 3M18.5 11h1M11.5 7.5l5 5"/>},
+        "copy" => html! {<><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></>},
+        "play" => html! {<path d="M8 5.5v13l10.5-6.5z"/>},
+        "download" => html! {<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>},
+        "sun" => html! {<><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></>},
+        "moon" => html! {<path d="M19.8 14.6A8.2 8.2 0 0 1 9.4 4.2a8.2 8.2 0 1 0 10.4 10.4z"/>},
+        _ => Html::default(),
+    };
+    html! {<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{body}</svg>}
+}
+
+/// An icon and a label, for buttons.
+fn with(icon: &str, text: impl Into<String>) -> Html {
+    html! {<>{ic(icon)}<span>{text.into()}</span></>}
+}
+
 #[hook]
 fn use_library(shared: &Shared) -> UseStateHandle<Option<LibraryIndex>> {
     let index = use_state(|| None::<LibraryIndex>);
@@ -135,6 +175,10 @@ pub fn app() -> Html {
     let lang = use_state(|| {
         let saved = web_sys::window().and_then(|w| w.local_storage().ok().flatten()).and_then(|s| s.get_item("lang").ok().flatten());
         if saved.as_deref() == Some("en") { Lang::En } else { Lang::Th }
+    });
+    let dark = use_state(|| {
+        let saved = web_sys::window().and_then(|w| w.local_storage().ok().flatten()).and_then(|s| s.get_item("theme").ok().flatten());
+        saved.as_deref() == Some("dark")
     });
     let page = use_state(|| Page::Transcribe);
     let error = use_state(String::new);
@@ -170,10 +214,21 @@ pub fn app() -> Html {
     }
     let shared = Shared { lang: *lang, revision: *revision, error: on_error };
     let l = *lang;
-    let nav = |target: Page, th: &'static str, en: &'static str| {
+    let nav = |target: Page, icon: &'static str, th: &'static str, en: &'static str| {
         let page = page.clone();
         let class = if *page == target { "on" } else { "" };
-        html! { <button class={class} onclick={Callback::from(move |_| page.set(target))}>{ l.t(th, en) }</button> }
+        html! { <button class={class} onclick={Callback::from(move |_| page.set(target))}>
+            <span class="nav-icon">{ ic(icon) }</span><span>{ l.t(th, en) }</span></button> }
+    };
+    let toggle_theme = {
+        let dark = dark.clone();
+        Callback::from(move |_| {
+            let next = !*dark;
+            if let Some(storage) = web_sys::window().and_then(|w| w.local_storage().ok().flatten()) {
+                let _ = storage.set_item("theme", if next { "dark" } else { "light" });
+            }
+            dark.set(next)
+        })
     };
     let set_lang = |to: Lang| {
         let lang = lang.clone();
@@ -190,24 +245,35 @@ pub fn app() -> Html {
     };
     html! {
         <ContextProvider<Shared> context={shared.clone()}>
-        <div class="shell">
+        <div class={classes!("app", dark.then_some("dark"))}>
             <nav class="rail">
-                <div class="brand"><img src="128x128.png" alt="" />{"INGODAUDIO"}</div>
-                { nav(Page::Transcribe, "🎙 ถอดเสียง & ซับ", "🎙 Transcribe & Subtitles") }
-                { nav(Page::Voices, "🗣 เสียงตัวละคร", "🗣 Character Voices") }
-                { nav(Page::Music, "🎵 เพลง & BGM", "🎵 Songs & BGM") }
-                { nav(Page::Sfx, "💥 เสียงเอฟเฟกต์", "💥 Sound Effects") }
-                { nav(Page::Library, "📚 คลังเสียง", "📚 Library") }
-                <div class="grow"></div>
-                { nav(Page::Settings, "⚙ ตั้งค่า & โมเดล", "⚙ Settings & Models") }
-                <div class="lang">
-                    <button class={if l == Lang::Th { "on" } else { "" }} onclick={set_lang(Lang::Th)}>{"ไทย"}</button>
-                    <button class={if l == Lang::En { "on" } else { "" }} onclick={set_lang(Lang::En)}>{"EN"}</button>
+                <div class="brand">
+                    <img class="brand-logo light" src="brand-logo.png" alt="INGODSTUDIO" />
+                    <img class="brand-logo dark" src="brand-logo-dark.png" alt="INGODSTUDIO" />
+                    <p class="brand-name">{"INGOD"}<i>{"AUDIO"}</i></p>
                 </div>
+                <p class="nav-label">{ l.t("งานเสียง", "Sound work") }</p>
+                { nav(Page::Transcribe, "captions", "ถอดเสียง & ซับ", "Transcribe & Subtitles") }
+                { nav(Page::Voices, "mic", "เสียงตัวละคร", "Character Voices") }
+                { nav(Page::Music, "note", "เพลง & BGM", "Songs & BGM") }
+                { nav(Page::Sfx, "spark", "เสียงเอฟเฟกต์", "Sound Effects") }
+                <p class="nav-label">{ l.t("จัดการ", "Manage") }</p>
+                { nav(Page::Library, "library", "คลังเสียง", "Library") }
+                { nav(Page::Settings, "settings", "ตั้งค่า & โมเดล", "Settings & Models") }
+                <div class="grow"></div>
+                <div class="prefs">
+                    <div class="segmented">
+                        <button class={if l == Lang::Th { "on" } else { "" }} onclick={set_lang(Lang::Th)}>{"ไทย"}</button>
+                        <button class={if l == Lang::En { "on" } else { "" }} onclick={set_lang(Lang::En)}>{"EN"}</button>
+                    </div>
+                    <button class="ghost icon-only" title={if *dark { l.t("โหมดสว่าง", "Light mode") } else { l.t("โหมดมืด", "Dark mode") }} onclick={toggle_theme}>
+                        { ic(if *dark { "sun" } else { "moon" }) }</button>
+                </div>
+                <p class="by">{ format!("v{} · by INGODSTUDIO", ingodaudio_contracts::APP_VERSION) }</p>
             </nav>
             <main>
                 if !error.is_empty() {
-                    <div class="error" onclick={close_error}>{ (*error).clone() }{"  ✕"}</div>
+                    <div class="error"><span>{ (*error).clone() }</span><button class="ghost icon-only" onclick={close_error}>{ ic("close") }</button></div>
                 }
                 { match *page {
                     Page::Transcribe => html! { <TranscribePage /> },
@@ -239,7 +305,7 @@ fn queue_panel(props: &QueueProps) -> Html {
     let clear = Callback::from(|_| spawn_local(async { let _ = invoke::<()>("clear_jobs", json!({})).await; }));
     html! {
         <aside class="queue">
-            <h2>{ l.t("คิวงาน", "Queue") }<button class="ghost small" onclick={clear}>{ l.t("ล้างที่เสร็จ", "Clear done") }</button></h2>
+            <h2><span class="title-icon">{ ic("queue") }{ l.t("คิวงาน", "Queue") }</span><button class="ghost small" onclick={clear}>{ l.t("ล้างที่เสร็จ", "Clear done") }</button></h2>
             if props.jobs.is_empty() { <p class="note">{ l.t("ยังไม่มีงาน งานทุกหน้ามาต่อคิวที่นี่ ทีละงาน", "No jobs yet. Every page's jobs wait here, one at a time.") }</p> }
             { for props.jobs.iter().map(|job| {
                 let (class, state) = match job.state {
@@ -253,17 +319,17 @@ fn queue_panel(props: &QueueProps) -> Html {
                 let cancel = Callback::from(move |_| spawn_local(async move { let _ = invoke::<()>("cancel", json!({ "id": id })).await; }));
                 html! {
                     <div class={class}>
-                        <div class="top" style="display:flex;justify-content:space-between;gap:6px">
+                        <div class="top">
                             <b>{ &job.title }</b>
                             if matches!(job.state, JobState::Queued | JobState::Running) {
-                                <button class="ghost small" onclick={cancel}>{"✕"}</button>
+                                <button class="ghost icon-only small" title={l.t("ยกเลิก", "Cancel")} onclick={cancel}>{ ic("close") }</button>
                             }
                         </div>
-                        <div class="state"><span class="badge">{ state }</span>{" "}<span class="note">{ &job.model }</span>
+                        <div class="state"><span class={classes!("badge", class.split(' ').nth(1))}>{ state }</span>{" "}<span class="note">{ &job.model }</span>
                             if job.seconds > 0.0 { <span class="note">{ format!(" · {:.1} s", job.seconds) }</span> }</div>
                         <div class="msg">{ &job.message }</div>
                         { for job.outputs.iter().take(6).map(|out| html! {
-                            <div><button class="ghost small" onclick={reveal(out.clone())}>{ format!("📂 {}", file_name(out)) }</button></div>
+                            <div><button class="link" onclick={reveal(out.clone())}>{ with("folder", file_name(out)) }</button></div>
                         }) }
                     </div>
                 }
@@ -310,9 +376,9 @@ fn timeline(props: &TimelineProps) -> Html {
                 }) }
             </div>
             <div class="legend">
-                <span><i style="background:var(--red)"></i>{ l.t("ต้นห้อง (downbeat)", "downbeat") }</span>
-                <span><i style="background:var(--accent)"></i>{"beat"}</span>
-                <span><i style="background:var(--gold)"></i>{ l.t("จุดกระแทก", "hit") }</span>
+                <span><i style="background:#ff6f7d"></i>{ l.t("ต้นห้อง (downbeat)", "downbeat") }</span>
+                <span><i style="background:#5ea4ff"></i>{"beat"}</span>
+                <span><i style="background:#ff9a2e"></i>{ l.t("จุดกระแทก", "hit") }</span>
                 <span>{ l.t("แถบล่าง = ผู้พูด", "bottom row = speakers") }</span>
                 if let Some(bpm) = a.bpm { <span><b>{ format!("BPM {bpm:.1}") }</b></span> }
                 if let Some(meter) = a.meter { <span>{ format!("{meter}/4") }</span> }
@@ -382,11 +448,11 @@ fn transcribe_page() -> Html {
     let ready = !file.is_empty();
     html! {
         <>
-        <h1>{ l.t("ถอดเสียง & ทำซับ", "Transcribe & Subtitles") }</h1>
+        <h1 class="page-title"><span class="title-tile">{ ic("captions") }</span>{ l.t("ถอดเสียง & ทำซับ", "Transcribe & Subtitles") }</h1>
         <p class="sub">{ l.t("เลือกไฟล์เสียงหรือวิดีโอ ได้ซับ SRT / VTT / TXT พร้อมชื่อผู้พูด และแถบเวลา beat / จุดกระแทก", "Pick an audio or video file: SRT / VTT / TXT subtitles with speaker names, plus beats and hits on a timeline") }</p>
         <div class="card">
             <div class="row">
-                <button class="ghost" onclick={pick("media", file.clone(), shared.error.clone())}>{ l.t("📂 เลือกไฟล์", "📂 Pick a file") }</button>
+                <button class="ghost" onclick={pick("media", file.clone(), shared.error.clone())}>{ with("file", l.t("เลือกไฟล์", "Pick a file")) }</button>
                 <span class="path">{ if file.is_empty() { l.t("ยังไม่ได้เลือก", "nothing picked").to_string() } else { (*file).clone() } }</span>
             </div>
             <div class="row">
@@ -406,16 +472,16 @@ fn transcribe_page() -> Html {
                 <textarea placeholder={l.t("หนึ่งบรรทัดต่อหนึ่งประโยค", "One line per sentence")} value={(*script).clone()} oninput={let s = script.clone(); Callback::from(move |e: InputEvent| s.set(area_value(&e)))} />
             </details>
             <div class="row" style="margin-top:12px">
-                <button class="primary" disabled={!ready} onclick={start}>{ l.t("ถอดเสียง", "Transcribe") }</button>
-                <button class="ghost" disabled={!ready} onclick={analyze}>{ l.t("วิเคราะห์จังหวะ / beat / จุดกระแทก", "Analyze beats and hits") }</button>
-                <button class="ghost" disabled={!ready} onclick={separate}>{ l.t("แยกเสียงพูด / ดนตรี / เอฟเฟกต์", "Split speech / music / effects") }</button>
+                <button class="primary" disabled={!ready} onclick={start}>{ with("captions", l.t("ถอดเสียง", "Transcribe")) }</button>
+                <button class="ghost" disabled={!ready} onclick={analyze}>{ with("pulse", l.t("วิเคราะห์จังหวะ / beat / จุดกระแทก", "Analyze beats and hits")) }</button>
+                <button class="ghost" disabled={!ready} onclick={separate}>{ with("split", l.t("แยกเสียงพูด / ดนตรี / เอฟเฟกต์", "Split speech / music / effects")) }</button>
             </div>
         </div>
         if let Some((analysis, path)) = (*preview).clone() {
             <div class="card">
                 <h2>{ l.t("ผลล่าสุดของไฟล์นี้", "Latest result for this file") }</h2>
                 <Timeline analysis={analysis.clone()} />
-                <div class="row"><button class="ghost small" onclick={reveal(path.clone())}>{ l.t("📂 เปิดโฟลเดอร์ผลลัพธ์", "📂 Open the result folder") }</button></div>
+                <div class="row"><button class="ghost small" onclick={reveal(path.clone())}>{ with("folder", l.t("เปิดโฟลเดอร์ผลลัพธ์", "Open the result folder")) }</button></div>
                 if !analysis.lines.is_empty() {
                     <table>
                         <tr><th>{ l.t("เวลา", "Time") }</th><th>{ l.t("ผู้พูด", "Speaker") }</th><th>{ l.t("ข้อความ", "Text") }</th></tr>
@@ -466,8 +532,8 @@ fn voices_page() -> Html {
     let current = characters.iter().find(|c| c.character.id == *selected).cloned().or_else(|| characters.first().cloned());
     html! {
         <>
-        <h1>{ l.t("เสียงตัวละคร", "Character Voices") }</h1>
-        <p class="sub">{ l.t("ตัวละครละหนึ่งเสียง Master (⭐) ทุกบรรทัดของตัวละครพูดด้วยเสียงนี้ และแอปอื่นอ่านได้จากคลัง", "One master voice (⭐) per character: every line copies it, and other apps read it from the library") }</p>
+        <h1 class="page-title"><span class="title-tile">{ ic("mic") }</span>{ l.t("เสียงตัวละคร", "Character Voices") }</h1>
+        <p class="sub">{ l.t("ตัวละครละหนึ่งเสียง Master (★) ทุกบรรทัดของตัวละครพูดด้วยเสียงนี้ และแอปอื่นอ่านได้จากคลัง", "One master voice (★) per character: every line copies it, and other apps read it from the library") }</p>
         <div class="split">
             <div class="card chars">
                 <h2>{ l.t("ตัวละคร", "Characters") }</h2>
@@ -478,12 +544,12 @@ fn voices_page() -> Html {
                     let selected = selected.clone();
                     html! { <button class={classes!("ghost", on.then_some("on"))} onclick={Callback::from(move |_| selected.set(id.clone()))}>
                         { format!("{} {}", c.character.id, c.character.name) }<br/>
-                        <span class="note">{ master.map_or(l.t("ยังไม่มีเสียง", "no voice yet").to_string(), |m| format!("⭐ {m}")) }</span>
+                        <span class="note master-line">{ match master { Some(m) => with("star", m), None => html! { l.t("ยังไม่มีเสียง", "no voice yet") } } }</span>
                     </button> }
                 }) }
                 <div class="row" style="margin-top:10px">
                     <input type="text" style="min-width:0" placeholder={l.t("ชื่อตัวละครใหม่", "New character name")} value={(*new_name).clone()} oninput={let n = new_name.clone(); Callback::from(move |e: InputEvent| n.set(text_value(&e)))} />
-                    <button class="ghost" disabled={new_name.trim().is_empty()} onclick={add_character}>{"+"}</button>
+                    <button class="primary icon-only" title={l.t("เพิ่มตัวละคร", "Add character")} disabled={new_name.trim().is_empty()} onclick={add_character}>{ ic("plus") }</button>
                 </div>
             </div>
             <div>
@@ -503,10 +569,11 @@ fn voices_page() -> Html {
                             });
                         });
                         html! { <div class="item">
-                            <div class="top"><span class="title">{ if v.master { "⭐ " } else { "" } }{ &v.label }</span>
+                            <div class="top"><span class={classes!("title", v.master.then_some("master-line"))}>{ if v.master { ic("star") } else { Html::default() } }{ &v.label }
+                                if v.master { <span class="badge gold">{"Master"}</span> }</span>
                                 <span>
-                                if !v.master { <button class="ghost small" onclick={make_master}>{ l.t("ตั้งเป็น Master", "Make master") }</button> }
-                                {" "}<button class="ghost small" onclick={reveal(v.file.clone())}>{"📂"}</button></span></div>
+                                if !v.master { <button class="ghost small" onclick={make_master}>{ with("star", l.t("ตั้งเป็น Master", "Make master")) }</button> }
+                                {" "}<button class="ghost icon-only small" title={l.t("เปิดโฟลเดอร์", "Open folder")} onclick={reveal(v.file.clone())}>{ ic("folder") }</button></span></div>
                             <div class="note">{ &v.ref_text }</div>
                             <div class="note">{ v.card.consent.as_ref().map(|c| format!("{}: {}", l.t("สิทธิ์เสียง", "voice rights"), c.owner)).unwrap_or_default() }</div>
                             <audio controls=true src={asset_url(&v.file)} />
@@ -515,9 +582,9 @@ fn voices_page() -> Html {
                     </div>
                 </div>
                 <div class="tabs">
-                    <button class={if *tab == "speak" { "on" } else { "" }} onclick={let t = tab.clone(); Callback::from(move |_| t.set("speak"))}>{ l.t("พูดบท", "Speak lines") }</button>
-                    <button class={if *tab == "design" { "on" } else { "" }} onclick={let t = tab.clone(); Callback::from(move |_| t.set("design"))}>{ l.t("ออกแบบเสียงใหม่", "Design a voice") }</button>
-                    <button class={if *tab == "clone" { "on" } else { "" }} onclick={let t = tab.clone(); Callback::from(move |_| t.set("clone"))}>{ l.t("โคลนจากไฟล์", "Clone from a file") }</button>
+                    <button class={if *tab == "speak" { "on" } else { "" }} onclick={let t = tab.clone(); Callback::from(move |_| t.set("speak"))}>{ with("play", l.t("พูดบท", "Speak lines")) }</button>
+                    <button class={if *tab == "design" { "on" } else { "" }} onclick={let t = tab.clone(); Callback::from(move |_| t.set("design"))}>{ with("wand", l.t("ออกแบบเสียงใหม่", "Design a voice")) }</button>
+                    <button class={if *tab == "clone" { "on" } else { "" }} onclick={let t = tab.clone(); Callback::from(move |_| t.set("clone"))}>{ with("copy", l.t("โคลนจากไฟล์", "Clone from a file")) }</button>
                 </div>
                 { match *tab {
                     "design" => html! { <DesignForm character={c.character.id.clone()} /> },
@@ -577,10 +644,10 @@ fn speak_form(props: &CharacterProps) -> Html {
             </select>
             <label style="min-width:auto">{ l.t("เสียง", "Voice") }</label>
             <select onchange={let v = voice.clone(); Callback::from(move |e: Event| v.set(select_value(&e)))}>
-                <option value="" selected={voice.is_empty()}>{"⭐ Master"}</option>
+                <option value="" selected={voice.is_empty()}>{"★ Master"}</option>
                 { for props.voices.iter().map(|v| html! { <option value={v.clone()} selected={*voice == *v}>{ v }</option> }) }
             </select>
-            <button class="primary" disabled={lines.trim().is_empty()} onclick={go}>{ l.t("พูดบท", "Speak") }</button>
+            <button class="primary" disabled={lines.trim().is_empty()} onclick={go}>{ with("play", l.t("พูดบท", "Speak")) }</button>
         </div>
         <p class="note">{ l.t("ภาษาไทยถูกถอดกลับมาเทียบทุกบรรทัด ถ้าคำไม่ตรงจะทำใหม่ และวัดว่าเสียงยังเหมือน Master (voice_match)", "Thai lines are heard back and remade when the words are wrong; each line's likeness to the master is measured (voice_match)") }</p>
     </div> }
@@ -609,7 +676,7 @@ fn design_form(props: &CharacterProps) -> Html {
         <div class="row"><label>{ l.t("ชื่อเสียง", "Voice label") }</label><input type="text" value={(*label).clone()} oninput={let s = label.clone(); Callback::from(move |e: InputEvent| s.set(text_value(&e)))} /></div>
         <div class="row"><label>{ l.t("บรรยายเสียง", "Describe the voice") }</label><input type="text" placeholder={l.t("เช่น ชายชรา เสียงทุ้ม พูดช้า ใจดี", "e.g. elderly man, deep voice, speaks slowly, kind")} value={(*description).clone()} oninput={let s = description.clone(); Callback::from(move |e: InputEvent| s.set(text_value(&e)))} /></div>
         <div class="row"><label>{ l.t("ประโยคตัวอย่าง", "Sample line") }</label><input type="text" value={(*sample).clone()} oninput={let s = sample.clone(); Callback::from(move |e: InputEvent| s.set(text_value(&e)))} /></div>
-        <button class="primary" disabled={description.trim().is_empty() || sample.trim().is_empty()} onclick={go}>{ l.t("สร้างเสียง (VoxCPM2)", "Make the voice (VoxCPM2)") }</button>
+        <button class="primary" disabled={description.trim().is_empty() || sample.trim().is_empty()} onclick={go}>{ with("wand", l.t("สร้างเสียง (VoxCPM2)", "Make the voice (VoxCPM2)")) }</button>
     </div> }
 }
 
@@ -637,12 +704,12 @@ fn clone_form(props: &CharacterProps) -> Html {
     let ready = !file.is_empty() && !text.trim().is_empty() && !owner.trim().is_empty() && *agree;
     html! { <div class="card">
         <div class="row"><label>{ l.t("ชื่อเสียง", "Voice label") }</label><input type="text" value={(*label).clone()} oninput={let s = label.clone(); Callback::from(move |e: InputEvent| s.set(text_value(&e)))} /></div>
-        <div class="row"><button class="ghost" onclick={pick("media", file.clone(), shared.error.clone())}>{ l.t("📂 ไฟล์เสียงต้นแบบ (3–60 วินาที)", "📂 Recording (3–60 s)") }</button><span class="path">{ (*file).clone() }</span></div>
+        <div class="row"><button class="ghost" onclick={pick("media", file.clone(), shared.error.clone())}>{ with("file", l.t("ไฟล์เสียงต้นแบบ (3–60 วินาที)", "Recording (3–60 s)")) }</button><span class="path">{ (*file).clone() }</span></div>
         <div class="row"><label>{ l.t("คำที่พูดในไฟล์", "Words said in it") }</label><input type="text" value={(*text).clone()} oninput={let s = text.clone(); Callback::from(move |e: InputEvent| s.set(text_value(&e)))} /></div>
         <div class="row"><label>{ l.t("เสียงของใคร", "Whose voice") }</label><input type="text" placeholder={l.t("เช่น เสียงตัวเอง / ชื่อนักพากย์ที่ยินยอม", "e.g. my own voice / the actor who agreed")} value={(*owner).clone()} oninput={let s = owner.clone(); Callback::from(move |e: InputEvent| s.set(text_value(&e)))} /></div>
         <div class="row"><label style="min-width:auto"><input type="checkbox" checked={*agree} onchange={let a = agree.clone(); Callback::from(move |e: Event| a.set(checked(&e)))} />
             { l.t(" ยืนยันว่าเป็นเสียงของตัวเอง หรือเจ้าของเสียงยินยอมแล้ว และจะไม่ใช้แอบอ้าง หลอกลวง", " This is my own voice, or its owner agreed; it will not be used to impersonate or deceive") }</label></div>
-        <button class="primary" disabled={!ready} onclick={go}>{ l.t("เพิ่มเสียงนี้", "Add this voice") }</button>
+        <button class="primary" disabled={!ready} onclick={go}>{ with("plus", l.t("เพิ่มเสียงนี้", "Add this voice")) }</button>
     </div> }
 }
 
@@ -694,9 +761,9 @@ fn sound_item(props: &SoundProps) -> Html {
             <span>
                 <span class="badge">{ format!("{:.1} s", s.card.duration_s) }</span>{" "}
                 if let Some(g) = generator { <span class="badge" title={g.license.clone()}>{ &g.model }</span> }{" "}
-                <button class="ghost small" onclick={analyze}>{ l.t("วิเคราะห์", "Analyze") }</button>{" "}
-                <button class="ghost small" onclick={reveal(s.path.clone())}>{"📂"}</button>{" "}
-                <button class="ghost small" title={l.t("ย้ายไปถังขยะของคลัง", "Move to the library's trash")} onclick={trash}>{"🗑"}</button>
+                <button class="ghost small" onclick={analyze}>{ with("pulse", l.t("วิเคราะห์", "Analyze")) }</button>{" "}
+                <button class="ghost icon-only small" title={l.t("เปิดโฟลเดอร์", "Open folder")} onclick={reveal(s.path.clone())}>{ ic("folder") }</button>{" "}
+                <button class="ghost icon-only small danger" title={l.t("ย้ายไปถังขยะของคลัง", "Move to the library's trash")} onclick={trash}>{ ic("trash") }</button>
             </span>
         </div>
         if let Some(g) = generator { <div class="note">{ &g.prompt }</div> }
@@ -730,7 +797,7 @@ fn music_page() -> Html {
         })
     };
     html! { <>
-        <h1>{ l.t("เพลง & BGM", "Songs & BGM") }</h1>
+        <h1 class="page-title"><span class="title-tile">{ ic("note") }</span>{ l.t("เพลง & BGM", "Songs & BGM") }</h1>
         <p class="sub">{ l.t("ACE-Step 1.5 XL SFT ตัวเดียวทำทั้งเพลงมีเนื้อร้องและ BGM · ทุกเพลงจับ BPM และ beat ให้อัตโนมัติ", "One model, ACE-Step 1.5 XL SFT, makes songs and BGM · every track gets its BPM and beats") }</p>
         <div class="card">
             <div class="tabs">
@@ -750,7 +817,7 @@ fn music_page() -> Html {
                     <option value="ace-step-xl-sft" selected={*model == "ace-step-xl-sft"}>{"ACE-Step 1.5 XL SFT"}</option>
                     <option value="yue2" selected={*model == "yue2"}>{ l.t("YuE2 (ถ้าวางไฟล์เองแล้ว · ใช้ในฐานะบุคคล)", "YuE2 (if you put it there · individuals only)") }</option>
                 </select>
-                <button class="primary" disabled={prompt.trim().is_empty()} onclick={go}>{ l.t("สร้าง", "Make") }</button>
+                <button class="primary" disabled={prompt.trim().is_empty()} onclick={go}>{ with("note", l.t("สร้าง", "Make")) }</button>
             </div>
         </div>
         <RecentSounds kinds={vec![SoundKind::Song, SoundKind::Bgm]} />
@@ -773,7 +840,7 @@ fn sfx_page() -> Html {
         })
     };
     html! { <>
-        <h1>{ l.t("เสียงเอฟเฟกต์", "Sound Effects") }</h1>
+        <h1 class="page-title"><span class="title-tile">{ ic("spark") }</span>{ l.t("เสียงเอฟเฟกต์", "Sound Effects") }</h1>
         <p class="sub">{ l.t("Stable Audio 3: Small-SFX เร็วกว่าเวลาจริงแม้ใช้ CPU · Medium สำหรับการ์ดแรง บรรยายเป็นภาษาอังกฤษจะได้ผลดีที่สุด", "Stable Audio 3: Small-SFX is faster than real time even on a CPU · Medium for strong GPUs. English prompts work best") }</p>
         <div class="card">
             <div class="row"><label>{ l.t("ชื่อ", "Title") }</label><input type="text" value={(*title).clone()} oninput={let s = title.clone(); Callback::from(move |e: InputEvent| s.set(text_value(&e)))} /></div>
@@ -787,7 +854,7 @@ fn sfx_page() -> Html {
                     <option value="sa3-small-sfx" selected={*model == "sa3-small-sfx"}>{"Small-SFX"}</option>
                     <option value="sa3-medium" selected={*model == "sa3-medium"}>{"Medium"}</option>
                 </select>
-                <button class="primary" disabled={prompt.trim().is_empty()} onclick={go}>{ l.t("สร้าง", "Make") }</button>
+                <button class="primary" disabled={prompt.trim().is_empty()} onclick={go}>{ with("spark", l.t("สร้าง", "Make")) }</button>
             </div>
         </div>
         <RecentSounds kinds={vec![SoundKind::Sfx]} />
@@ -806,13 +873,13 @@ fn library_page() -> Html {
     let Some(index) = (*index).clone() else { return html! { <p class="note">{"…"}</p> } };
     let kinds = [(None, l.t("ทั้งหมด", "All")), (Some(SoundKind::Song), l.t("เพลง", "Songs")), (Some(SoundKind::Bgm), "BGM"), (Some(SoundKind::Sfx), "SFX"), (Some(SoundKind::Stem), l.t("แยกเสียง", "Stems"))];
     html! { <>
-        <h1>{ l.t("คลังเสียง", "Sound Library") }</h1>
+        <h1 class="page-title"><span class="title-tile">{ ic("library") }</span>{ l.t("คลังเสียง", "Sound Library") }</h1>
         <p class="sub">{ l.t("ทุกไฟล์มีบัตร .json ข้างไฟล์ และ library-index.json รวมทุกอย่างให้แอปอื่น (เช่น INGODVDO) อ่าน", "Every file has a .json card beside it, and library-index.json lists everything for other apps such as INGODVDO") }</p>
         <div class="card">
-            <div class="row"><span class="path">{ &index.root }</span><button class="ghost small" onclick={reveal(index.root.clone())}>{ l.t("📂 เปิดโฟลเดอร์", "📂 Open folder") }</button></div>
+            <div class="row"><span class="path">{ &index.root }</span><button class="ghost small" onclick={reveal(index.root.clone())}>{ with("folder", l.t("เปิดโฟลเดอร์", "Open folder")) }</button></div>
             <h2>{ l.t("ตัวละคร และเสียง Master", "Characters and their master voice") }</h2>
             <table>
-                <tr><th>{"ID"}</th><th>{ l.t("ชื่อ", "Name") }</th><th>{"⭐ Master"}</th><th>{ l.t("เสียง", "Voices") }</th><th>{ l.t("บรรทัด", "Lines") }</th></tr>
+                <tr><th>{"ID"}</th><th>{ l.t("ชื่อ", "Name") }</th><th>{"★ Master"}</th><th>{ l.t("เสียง", "Voices") }</th><th>{ l.t("บรรทัด", "Lines") }</th></tr>
                 { for index.characters.iter().map(|c| {
                     let master = c.voices.iter().find(|v| v.master);
                     html! { <tr><td>{ &c.character.id }</td><td>{ &c.character.name }</td>
@@ -932,7 +999,7 @@ fn settings_page() -> Html {
         };
         html! { <div class="row"><label>{ label }</label>
             <input type="text" value={value} oninput={Callback::from(move |e: InputEvent| change.emit(text_value(&e)))} />
-            <button class="ghost" onclick={picker}>{"📂"}</button></div> }
+            <button class="ghost icon-only" onclick={picker}>{ ic("folder") }</button></div> }
     };
     let hw: Option<Hardware> = info.as_ref().and_then(|i| serde_json::from_value(i["hardware"].clone()).ok());
     let runtime = info.as_ref().and_then(|i| i["runtime"].as_str().map(String::from));
@@ -969,7 +1036,7 @@ fn settings_page() -> Html {
         })
     };
     html! { <>
-        <h1>{ l.t("ตั้งค่า & โมเดล", "Settings & Models") }</h1>
+        <h1 class="page-title"><span class="title-tile">{ ic("settings") }</span>{ l.t("ตั้งค่า & โมเดล", "Settings & Models") }</h1>
         <p class="sub">{ l.t("โมเดลอยู่ในโฟลเดอร์ Models ร่วม (โครงเดียวกับ INGODVDO) ตัวที่มีอยู่แล้วใช้ได้เลย ไม่โหลดซ้ำ", "Models live in one shared Models folder (the INGODVDO layout); files already there are used, never downloaded twice") }</p>
         if let Some(hw) = hw {
             <div class="card"><h2>{ l.t("เครื่องนี้", "This machine") }</h2>
@@ -1003,13 +1070,13 @@ fn settings_page() -> Html {
                 { l.t(" ยอมรับเงื่อนไข Drama-3 (Fish Audio Community License): ใช้เสียงตัวเองหรือที่ยินยอม ไม่แอบอ้าง ไม่นำผลไปฝึกโมเดลเสียง รายได้ต่ำกว่า 500K USD", " Accept the Drama-3 terms (Fish Audio Community License): own or consented voices, no impersonation, no training voice models on outputs, revenue below USD 500K") }</label></div>
             <div class="row"><label style="min-width:auto"><input type="checkbox" checked={current.accepted.yue2.is_some()} onchange={accept("yue2")} />
                 { l.t(" ยอมรับเงื่อนไข YuE2 (CC BY-NC 4.0 + สิทธิ์ครีเอเตอร์บุคคล): ใช้ในฐานะบุคคล บริษัทต้องขอไลเซนส์เอง", " Accept the YuE2 terms (CC BY-NC 4.0 + individual creator permission): as an individual; companies need their own license") }</label></div>
-            <div class="row"><button class="primary" onclick={save}>{ l.t("บันทึก", "Save") }</button>
+            <div class="row"><button class="primary" onclick={save}>{ with("check", l.t("บันทึก", "Save")) }</button>
                 if *saved { <span class="badge ok">{ l.t("บันทึกแล้ว", "saved") }</span> }</div>
         </div>
         <div class="card"><h2>{"audio.cpp runtime"}</h2>
             <div class="row">{ match &runtime {
-                Some(path) => html! { <><span class="badge ok">{"✔"}</span><span class="path">{ path }</span></> },
-                None => html! { <button class="primary" onclick={install("runtime".into())}>{ l.t("ติดตั้ง audio.cpp (58 MB)", "Install audio.cpp (58 MB)") }</button> },
+                Some(path) => html! { <><span class="badge ok">{ ic("check") }</span><span class="path">{ path }</span></> },
+                None => html! { <button class="primary" onclick={install("runtime".into())}>{ with("download", l.t("ติดตั้ง audio.cpp (58 MB)", "Install audio.cpp (58 MB)")) }</button> },
             } }</div>
             { progress("runtime") }
             <p class="note">{ l.t("ชุดเดียวรันได้ทั้ง CPU และการ์ดจอ NVIDIA / AMD / Intel (Vulkan)", "One build runs on the CPU and on NVIDIA / AMD / Intel GPUs (Vulkan)") }</p>
@@ -1030,11 +1097,11 @@ fn settings_page() -> Html {
                                 if m.mismatched.is_empty() { <span class="badge ok">{ l.t("พร้อม", "ready") }</span> } else { <span class="badge warn">{ l.t("ไฟล์ต่างรุ่น", "other version") }</span> }
                             } else if m.manual {
                                 <div><span class="badge gold">{ l.t("โหลดเอง", "manual") }</span></div>
-                                <button class="ghost small" onclick={open(m.page.clone())}>{ l.t("↗ หน้าดาวน์โหลด", "↗ Download page") }</button>{" "}
-                                <button class="ghost small" onclick={reveal(folder.clone())}>{ l.t("📂 โฟลเดอร์", "📂 Folder") }</button>{" "}
-                                <button class="ghost small" onclick={let r = reload.clone(); Callback::from(move |_| r.emit(()))}>{ l.t("ตรวจอีกครั้ง", "Check again") }</button>
+                                <button class="ghost small" onclick={open(m.page.clone())}>{ with("external", l.t("หน้าดาวน์โหลด", "Download page")) }</button>{" "}
+                                <button class="ghost small" onclick={reveal(folder.clone())}>{ with("folder", l.t("โฟลเดอร์", "Folder")) }</button>{" "}
+                                <button class="ghost small" onclick={let r = reload.clone(); Callback::from(move |_| r.emit(()))}>{ with("refresh", l.t("ตรวจอีกครั้ง", "Check again")) }</button>
                             } else {
-                                <button class="ghost small" onclick={install(m.id.clone())}>{ l.t("ติดตั้ง", "Install") }</button>
+                                <button class="ghost small" onclick={install(m.id.clone())}>{ with("download", l.t("ติดตั้ง", "Install")) }</button>
                                 { progress(&m.id) }
                             }
                         </td>
