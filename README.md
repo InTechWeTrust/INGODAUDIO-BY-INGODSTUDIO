@@ -28,7 +28,7 @@
 
 | | |
 | --- | --- |
-| ตัวติดตั้ง | ราว 17 MB ตัวโปรแกรมเปล่า ไม่มีโมเดล ติดตั้งให้ผู้ใช้คนเดียว ไม่ต้องสิทธิ์แอดมิน มีคำสั่ง `ingodaudio.exe` มาด้วย |
+| ตัวติดตั้ง | ราว 17 MB ตัวโปรแกรมเปล่า **ไม่มีโมเดล แอปไม่แจกโมเดล** (ดูหัวข้อโมเดลด้านล่าง) ติดตั้งให้ผู้ใช้คนเดียว ไม่ต้องสิทธิ์แอดมิน มีคำสั่ง `ingodaudio.exe` มาด้วย |
 | ก่อนใช้ | ติดตั้ง FFmpeg แล้วกด **ติดตั้ง audio.cpp (58 MB)** และโมเดลที่ต้องใช้ในหน้า ⚙ ตั้งค่า & โมเดล |
 | SmartScreen | ตัวติดตั้งยังไม่ได้เซ็นรับรอง ถ้า Windows เตือนให้กด More info → Run anyway |
 | ทุกรุ่น | [Releases](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases) (มี SHA-256 ในหน้า release) |
@@ -41,10 +41,18 @@
 | **เพลง & BGM** | **คลังเสียง** |
 | ![](docs/images/th-music.png) | ![](docs/images/th-library.png) |
 
-### ดาวน์โหลดโมเดล
+### 🧠 โมเดล: แอปไม่แจกโมเดล ผู้ใช้โหลดเอง
 
-ตารางลิงก์ Hugging Face ทุกตัว พร้อมที่วางไฟล์: [คู่มือ ข้อ 7–8](docs/MANUAL.th.md#7-โมเดลที่ต้องโหลดเอง-drama-3-yue2)
-หรือกด **ติดตั้ง** ในหน้า ⚙ ตั้งค่า & โมเดล · Drama-3 และ YuE2 แอปรองรับ แต่ **ผู้ใช้ต้องโหลดจากหน้าทางการและวางไฟล์เอง** ตามเงื่อนไขของเจ้าของโมเดล
+> **ตัวติดตั้งไม่มีโมเดลใดๆ อยู่ข้างใน** และ INGODSTUDIO ไม่ได้แจกจ่ายโมเดลของผู้อื่น โมเดลทุกตัวเป็นของเจ้าของเดิมและอยู่ใต้ไลเซนส์ของเจ้าของนั้น
+> ผู้ใช้เป็นคนเลือกโหลดเอง และต้องอ่านและยอมรับไลเซนส์ของแต่ละโมเดลเองก่อนใช้
+
+| กลุ่ม | โมเดล | วิธีได้มา |
+| --- | --- | --- |
+| โหลดเองเท่านั้น | **YuE2 3B** (CC BY-NC 4.0 + ขออนุญาตผู้สร้าง), **Drama-3 / Drama-3 Thai** (Fish Audio Community License) | แอป **ไม่โหลดให้** กดปุ่ม *หน้าดาวน์โหลด* ในแอป ไปโหลดจากหน้าทางการ แล้ววางไฟล์ในโฟลเดอร์เองตาม[คู่มือ ข้อ 7](docs/MANUAL.th.md#7-โมเดลที่ต้องโหลดเอง-drama-3-yue2) และต้องติ๊กยอมรับเงื่อนไขในหน้าตั้งค่า |
+| กดโหลดเองในแอป | OpenThai2.1 ASR Edge, Qwen3-ASR, VoxCPM2, ACE-Step 1.5 XL SFT, Stable Audio 3 Small-SFX / Medium, CAM++, Silero VAD | ไม่โหลดอะไรเองอัตโนมัติ ผู้ใช้กด **ติดตั้ง** ทีละตัว แอปดึงไฟล์ตรงจากหน้าสาธารณะต้นทาง: หน้าของเจ้าของโมเดล (OpenThai, CAM++, Silero) หรือหน้าไฟล์ GGUF ของ audio.cpp บน Hugging Face (Qwen3-ASR, VoxCPM2, ACE-Step, Stable Audio) หรือโหลดเองตามลิงก์ใน[คู่มือ ข้อ 8](docs/MANUAL.th.md) |
+| ไฟล์แปลงรูปแบบ | Beat This! (MIT), Bandit v2 (น้ำหนัก CC BY-SA 4.0) | ต้นฉบับไม่มีไฟล์ ONNX เราจึงแปลงและวางไว้ที่ [release `models-1`](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/tag/models-1) ตามไลเซนส์เดิมที่อนุญาตให้เผยแพร่ต่อ พร้อมระบุที่มา |
+
+ไลเซนส์และเงื่อนไขทุกโมเดล: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · ห้ามใช้โคลนเสียงเพื่อแอบอ้างหรือหลอกลวง
 
 ### สร้างจากซอร์ส
 
@@ -101,7 +109,7 @@ All jobs share one queue and run one at a time, one model in memory, never loade
 
 | | |
 | --- | --- |
-| Installer | About 17 MB, the program only, no models. Per-user install, no admin rights; includes the `ingodaudio.exe` command |
+| Installer | About 17 MB, the program only: **no models; the app does not distribute models** (see Models below). Per-user install, no admin rights; includes the `ingodaudio.exe` command |
 | Before use | Install FFmpeg, then press **Install audio.cpp (58 MB)** and the models you need in ⚙ Settings & Models |
 | SmartScreen | The installer is not code-signed yet. If Windows warns, press More info → Run anyway |
 | All versions | [Releases](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases) (SHA-256 on each release page) |
@@ -114,11 +122,18 @@ All jobs share one queue and run one at a time, one model in memory, never loade
 | **Library** | **Settings & models** |
 | ![](docs/images/en-library.png) | ![](docs/images/en-models.png) |
 
-### Models
+### 🧠 Models: the app does not distribute models, you download them
 
-Every Hugging Face link and where each file goes: [manual, sections 7–8](docs/MANUAL.en.md#7-models-you-download-yourself-drama-3-yue2),
-or press **Install** in ⚙ Settings & Models. Drama-3 and YuE2 are supported, but **you download them from their official pages and
-put the files in place yourself**, as their owners' terms require.
+> **The installer contains no models**, and INGODSTUDIO does not distribute other people's models. Every model belongs to its owner
+> and stays under its owner's license. You choose what to download, and you read and accept each model's license before you use it.
+
+| Group | Models | How you get them |
+| --- | --- | --- |
+| Download by hand only | **YuE2 3B** (CC BY-NC 4.0 + the creators' permission), **Drama-3 / Drama-3 Thai** (Fish Audio Community License) | The app **never downloads these**. Its *Download page* button opens the official page; you download the files and put them in the folder yourself ([manual, section 7](docs/MANUAL.en.md#7-models-you-download-yourself-drama-3-yue2)), and tick the license box in Settings |
+| You press Install in the app | OpenThai2.1 ASR Edge, Qwen3-ASR, VoxCPM2, ACE-Step 1.5 XL SFT, Stable Audio 3 Small-SFX / Medium, CAM++, Silero VAD | Nothing downloads on its own. You press **Install** on each one and the app fetches it straight from its public source: the model owner's page (OpenThai, CAM++, Silero) or the audio.cpp GGUF pages on Hugging Face (Qwen3-ASR, VoxCPM2, ACE-Step, Stable Audio), or you download it yourself from the links in the [manual, section 8](docs/MANUAL.en.md) |
+| Format conversions | Beat This! (MIT), Bandit v2 (weights CC BY-SA 4.0) | The originals have no ONNX file, so we converted them and host them in [release `models-1`](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/tag/models-1), as their licenses allow, with credit |
+
+Every model's license and terms: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · Never use voice cloning to impersonate or deceive.
 
 ### Build from source
 
