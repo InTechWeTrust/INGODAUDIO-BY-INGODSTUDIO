@@ -1,0 +1,27 @@
+[package]
+name = "ingodaudio-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "INGODAUDIO's work: model catalog and install, machine check, the shared job queue, and every job (transcribe, analyze, voices, music, effects, stems)"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hound.workspace = true
+ingod-process.workspace = true
+ingod-onnx.workspace = true
+ingod-asr.workspace = true
+ingodaudio-contracts.workspace = true
+ingodaudio-analysis.workspace = true
+ingodaudio-library.workspace = true
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "rustls"] }
+sha2 = "0.10"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_SystemInformation"] }
+
+[dev-dependencies]
+tempfile.workspace = true

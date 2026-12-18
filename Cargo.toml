@@ -1,0 +1,54 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/contracts",
+    "crates/process",
+    "crates/onnx",
+    "crates/asr",
+    "crates/analysis",
+    "crates/library",
+    "crates/engine",
+    "crates/cli",
+    "src-tauri",
+    "ui",
+]
+default-members = [
+    "crates/contracts",
+    "crates/process",
+    "crates/onnx",
+    "crates/asr",
+    "crates/analysis",
+    "crates/library",
+    "crates/engine",
+    "crates/cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "BUSL-1.1"
+authors = ["INGODSTUDIO"]
+repository = "https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO"
+
+[workspace.dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hound = "3"
+realfft = "3"
+ort = { version = "=2.0.0-rc.15", default-features = false }
+tempfile = "3"
+ingod-process = { path = "crates/process" }
+ingod-onnx = { path = "crates/onnx" }
+ingod-asr = { path = "crates/asr" }
+ingodaudio-contracts = { path = "crates/contracts" }
+ingodaudio-analysis = { path = "crates/analysis" }
+ingodaudio-library = { path = "crates/library" }
+ingodaudio-engine = { path = "crates/engine" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+
+[profile.dev.package."*"]
+opt-level = 2

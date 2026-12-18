@@ -1,0 +1,10 @@
+[package]
+name = "ingodaudio-contracts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The data INGODAUDIO shares with the UI and with other apps: sound cards, characters, analysis, models, jobs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

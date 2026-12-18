@@ -1,0 +1,12 @@
+/target
+/ui/dist
+/runtime
+/src-tauri/gen
+*.onnx
+*.gguf
+*.ckpt
+*.safetensors
+*.wav
+*.mp3
+*.flac
+/test-out

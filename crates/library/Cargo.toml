@@ -1,0 +1,16 @@
+[package]
+name = "ingodaudio-library"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The INGODAUDIO Sound Library: folders and JSON cards any app can read; which voice is the master of which character"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hound.workspace = true
+ingodaudio-contracts.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

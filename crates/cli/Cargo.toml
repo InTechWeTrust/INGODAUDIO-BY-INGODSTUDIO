@@ -1,0 +1,18 @@
+[package]
+name = "ingodaudio-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "ingodaudio: the command line of INGODAUDIO, for scripts and other apps (every command can answer in JSON)"
+
+[[bin]]
+name = "ingodaudio"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde_json.workspace = true
+clap = { version = "4", features = ["derive"] }
+ingodaudio-contracts.workspace = true
+ingodaudio-library.workspace = true
+ingodaudio-engine.workspace = true
