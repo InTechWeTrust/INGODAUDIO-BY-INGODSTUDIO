@@ -26,7 +26,7 @@ jobs that use the same model run one after another.
 3. Set the **Models** folder (if you have INGODVDO, point to the same Models folder: files already there are used, never
    downloaded twice) and the **Library** folder.
 4. Press **Install audio.cpp (58 MB)**. One build runs on the CPU and on NVIDIA / AMD / Intel GPUs (Vulkan).
-5. Press **Install** on each model you need (section 9 says which suit your machine).
+5. Press **Install** on each model you need (section 8). Models marked **manual** (OpenThai, Stable Audio, Bandit v2, Drama-3, YuE2) you download yourself as section 7 says. Section 9 says which suit your machine.
 
 ![Settings](images/en-models.png)
 
@@ -126,18 +126,23 @@ seed, consent, length and analysis (beats, BPM, speakers). AI-made files are mar
 
 ---
 
-## 7. Models you download yourself (Drama-3, YuE2)
+## 7. Models you download yourself
 
-The app runs them but **does not download them**, because of their owners' terms. Download them from the official pages with your
-own account.
+The app runs them but **neither downloads nor hands out these models**, because their licenses carry their own conditions (revenue caps,
+registration, no commercial use, or share-alike terms that bind whoever hands them out). Open the links in the app or in this table, download in your browser, and read and accept each
+license yourself.
 
-1. In Settings press **↗ Download page**, read the terms and get the files named below.
+1. In Settings press a file name button (the direct file link) or **↗ Model page**, read the terms and get the files named below.
 2. Press **📂 Folder** and put the files where the table says.
 3. Press **Check again**: "ready" means it can be used ("other version" means the size differs from the tested file; it still runs).
-4. Tick **Accept the terms** and press Save.
+4. Drama-3 and YuE2: tick **Accept the terms** in Settings and press Save.
 
 | Model | Download page | Put it in (inside the Models folder) | Terms in short |
 |---|---|---|---|
+| OpenThai2.1 ASR Edge (0.14 GB, CPU) | [model page](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205) · the 5 files in [`onnx/`](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205/tree/main/onnx) | `ASR\OpenThai2.1-ASR-Edge-20261205\onnx\` | OpenThai Community License 1.1: free below USD 10M revenue a year |
+| Stable Audio 3 Small-SFX (1.68 GB, CPU fine) | [model page](https://huggingface.co/stabilityai/stable-audio-3-small-sfx) · [GGUF file](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Stable-Audio-3-Small-SFX-GGUF/stable-audio-3-small-sfx-q8_0.gguf) | `Audio\Stable-Audio-3-Small-SFX-GGUF\` | Stability AI Community License: free below USD 1M revenue a year, register with Stability for commercial use, + Gemma Terms · Powered by Stability AI |
+| Stable Audio 3 Medium (3.58 GB, strong GPU) | [model page](https://huggingface.co/stabilityai/stable-audio-3-medium) · [GGUF file](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Stable-Audio-3-Medium-GGUF/stable-audio-3-medium-q8_0.gguf) | `Audio\Stable-Audio-3-Medium-GGUF\` | as above |
+| Bandit v2 multi (149 MB) | [model page (GitHub)](https://github.com/kwatcharasupat/bandit-v2) · original weights on [Zenodo](https://zenodo.org/records/12701995) · [our ONNX conversion](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/download/models-1/bandit-v2-multi.onnx) | `Audio\bandit-v2-multi\bandit-v2-multi.onnx` | weights CC BY-SA 4.0 (share-alike: whoever passes it on must keep the same license), code Apache-2.0 · Watcharasupat et al. |
 | Drama-3 Thai [Any GPU] (3.3 GB, NVIDIA 4 GB+) | [huggingface.co/SanookAi/drama-3-thai](https://huggingface.co/SanookAi/drama-3-thai) | `TTS\drama-3-thai\drama3-thai-anygpu-4gb.gguf` | Fish Audio Community License 1.0: your own or consented voices, no impersonation, no training voice models on outputs, revenue below USD 500K a year · Built with Fish Audio |
 | Drama-3 Thai [Max] (12.7 GB, NVIDIA 12 GB+) | [huggingface.co/SanookAi/drama-3-thai](https://huggingface.co/SanookAi/drama-3-thai) | `TTS\drama-3-thai\drama3-thai-max-12gb.gguf` | as above |
 | Drama-3 runtime (needed with Drama-3 Thai) | [huggingface.co/SanookAi/drama-3-thai](https://huggingface.co/SanookAi/drama-3-thai) | unzip so that `TTS\drama-3-thai\runtime\audiocpp_server.exe` exists (with its CUDA 12 DLLs) | Apache-2.0 · CUDA DLLs: NVIDIA EULA |
@@ -146,22 +151,18 @@ own account.
 
 ---
 
-## 8. Models the app downloads (Hugging Face links)
+## 8. Models the app installs (open licenses)
 
-Press **Install** in the app, or download them yourself and put them where the table says. The app checks every file's size and SHA-256.
+These models' licenses let anyone pass them on with credit and put no condition of their own on the app (MIT, Apache-2.0). Press **Install** in the app (it downloads from the sources in the table), or download them yourself and put them where the table says. The app checks every file's size and SHA-256.
 
 | Model | Does | Size | License | Model page | File → put in (inside the Models folder) |
 |---|---|---|---|---|---|
-| OpenThai2.1 ASR Edge | Thai speech to text (CPU) | 0.14 GB | OpenThai Community 1.1 (free below USD 10M revenue) | [HF](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205) | the 5 files in [`onnx/`](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205/tree/main/onnx) → `ASR\OpenThai2.1-ASR-Edge-20261205\onnx\` |
 | Qwen3-ASR 1.7B Q8_0 | Speech to text, 30 languages | 2.47 GB | Apache-2.0 | [HF](https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/Qwen3-ASR-1.7B-GGUF) | [qwen3-asr-1.7b-q8_0.gguf](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Qwen3-ASR-1.7B-GGUF/qwen3-asr-1.7b-q8_0.gguf) → `ASR\Qwen3-ASR-1.7B-GGUF\` |
 | Silero VAD v5 | Finds speech | 2 MB | MIT | [GitHub](https://github.com/snakers4/silero-vad) | [silero_vad.onnx](https://github.com/snakers4/silero-vad/raw/master/src/silero_vad/data/silero_vad.onnx) → `Audio\Silero-VAD\` |
 | CAM++ zh_en | Speakers, character matching, voice likeness | 28 MB | Apache-2.0 | [ModelScope](https://www.modelscope.cn/models/iic/speech_campplus_sv_zh_en_16k-common_advanced) | [ONNX (sherpa-onnx)](https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx) → `Audio\CAMPlusPlus\` |
 | Beat This! final0 | Beats, downbeats, BPM | 83 MB | MIT | [GitHub](https://github.com/CPJKU/beat_this) | [beat_this_final0.onnx](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/download/models-1/beat_this_final0.onnx) (our ONNX export) → `Audio\Beat-This\` |
 | VoxCPM2 Q8_0 | Voice design, cloning, lines | 2.96 GB | Apache-2.0 (no impersonation or fraud) | [HF](https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/VoxCPM2-GGUF) | [voxcpm2-q8_0.gguf](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/VoxCPM2-GGUF/voxcpm2-q8_0.gguf) → `TTS\VoxCPM2\` |
 | ACE-Step 1.5 XL SFT Q8 DiT | Songs + BGM | 10.7 GB | MIT | [HF (original)](https://huggingface.co/ACE-Music/acestep-v15-xl-sft) | [ace-step-1.5-xl-sft-q8dit.gguf](https://huggingface.co/CaptainArni/audio.cpp-gguf/resolve/main/ACE-Step1.5-GGUF/xl-sft-q8dit/ace-step-1.5-xl-sft-q8dit.gguf) → `Audio\ACE-Step-1.5-XL-SFT-GGUF\` |
-| Stable Audio 3 Small-SFX Q8_0 | Effects (CPU fine) | 1.68 GB | Stability AI Community (free below USD 1M revenue) + Gemma Terms | [HF](https://huggingface.co/stabilityai/stable-audio-3-small-sfx) | [GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Stable-Audio-3-Small-SFX-GGUF/stable-audio-3-small-sfx-q8_0.gguf) → `Audio\Stable-Audio-3-Small-SFX-GGUF\` |
-| Stable Audio 3 Medium Q8_0 | Higher quality effects and ambience | 3.58 GB | as above | [HF](https://huggingface.co/stabilityai/stable-audio-3-medium) | [GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Stable-Audio-3-Medium-GGUF/stable-audio-3-medium-q8_0.gguf) → `Audio\Stable-Audio-3-Medium-GGUF\` |
-| Bandit v2 multi | Splits speech / music / effects | 149 MB | weights CC BY-SA 4.0, code Apache-2.0 | [GitHub](https://github.com/kwatcharasupat/bandit-v2) | [bandit-v2-multi.onnx](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/download/models-1/bandit-v2-multi.onnx) (our ONNX export) → `Audio\bandit-v2-multi\` |
 | audio.cpp v0.9.8-mr3-acemusic | Runs the GGUF models (CPU + Vulkan) | 58 MB | Apache-2.0 (ShugoAI) | [GitHub](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.8-mr3-acemusic) | `audio-v0.9.8-mr3-acemusic-bin-windows-x64-vulkan-portable.zip` → `Runtime\audio.cpp\` |
 
 ---

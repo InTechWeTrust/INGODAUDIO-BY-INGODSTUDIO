@@ -11,7 +11,7 @@ use sha2::{Digest, Sha256};
 use std::{
     fs,
     io::{Read, Write},
-    path::Path,
+    path::{Path, PathBuf},
     time::Duration,
 };
 
@@ -57,16 +57,28 @@ pub fn verify(engine: &Engine, id: &str) -> Result<Vec<String>> {
     Ok(differ)
 }
 
-/// Download a model the app may download. Manual models are refused: the person gets them from
-/// the model's page.
+/// Where each file of a model comes from and where it goes: (link, target path). The link is the
+/// file's direct link, or the model's page when the file has none (Drama-3, YuE2).
+pub fn links(engine: &Engine, id: &str) -> Result<Vec<(String, PathBuf)>> {
+    let model = catalog::get(id).with_context(|| format!("unknown model {id}"))?;
+    Ok(model
+        .files
+        .iter()
+        .map(|f| (if f.url.is_empty() { model.page.clone() } else { f.url.clone() }, engine.models_root().join(&f.path)))
+        .collect())
+}
+
+/// Download a model whose license lets the app pass it on. Manual models are refused, with the links
+/// to download them and the paths to put them in.
 pub fn install(engine: &Engine, id: &str, progress: &mut dyn FnMut(u64, u64)) -> Result<()> {
     let model = catalog::get(id).with_context(|| format!("unknown model {id}"))?;
     if model.manual {
+        let lines: Vec<String> = links(engine, id)?.iter().map(|(link, path)| format!("  {link}\n    → {}", path.display())).collect();
         bail!(
-            "{} ต้องโหลดเองจากหน้าโมเดล แล้ววางใน {} / download it from {} and put it in that folder",
+            "แอปไม่โหลด {} ให้ (ไลเซนส์ไม่อนุญาตให้เราแจก) โหลดเองแล้ววางไฟล์ตามนี้ / the app does not download {} (its license does not let us hand it out); download it yourself and put the files here:\n{}",
             model.name,
-            model.files.first().map_or(String::new(), |f| engine.models_root().join(&f.path).display().to_string()),
-            model.page
+            model.name,
+            lines.join("\n")
         );
     }
     let total: u64 = model.files.iter().map(|f| f.bytes).sum();

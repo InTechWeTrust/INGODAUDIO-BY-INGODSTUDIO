@@ -53,8 +53,10 @@ enum Command {
     },
     /// The model catalog with what is installed.
     Models,
-    /// Download a model the app may download (`runtime` = audio.cpp).
+    /// Download audio.cpp (`runtime`) or a model whose license lets the app pass it on.
     Install { id: String },
+    /// Where to download a model yourself and where to put each file.
+    Links { id: String },
     /// Hash a model's files against the tested ones.
     Verify { id: String },
     /// Everything in the Sound Library (the same as library-index.json).
@@ -231,7 +233,7 @@ fn run(cli: Cli) -> Result<()> {
                 .iter()
                 .map(|m| {
                     let state = if m.installed { if m.mismatched.is_empty() { "✔" } else { "≠" } } else if m.manual { "↗" } else { "·" };
-                    format!("{state} {:20} {} — {}", m.id, m.name, if m.manual && !m.installed { format!("download from {}", m.page) } else { m.role_en.clone() })
+                    format!("{state} {:20} {} — {}", m.id, m.name, if m.manual && !m.installed { format!("download it yourself: ingodaudio links {}", m.id) } else { m.role_en.clone() })
                 })
                 .collect::<Vec<_>>()
                 .join("\n");
@@ -253,6 +255,11 @@ fn run(cli: Cli) -> Result<()> {
                 models::install(&engine, &id, &mut progress)?;
                 out(json!({"ok": true, "model": id}), format!("\ninstalled {id}"));
             }
+        }
+        Command::Links { id } => {
+            let links = models::links(&engine, &id)?;
+            let text = links.iter().map(|(link, path)| format!("{link}\n  → {}", path.display())).collect::<Vec<_>>().join("\n");
+            out(json!(links.iter().map(|(link, path)| json!({"link": link, "path": path})).collect::<Vec<_>>()), text);
         }
         Command::Verify { id } => {
             let differ = models::verify(&engine, &id)?;
@@ -340,7 +347,7 @@ fn doctor(engine: &Engine) -> Vec<(String, bool, String)> {
         let note = if model.installed {
             if model.mismatched.is_empty() { "ok".to_string() } else { format!("size differs: {:?}", model.mismatched) }
         } else if model.manual {
-            format!("optional — download from {}", model.page)
+            format!("download it yourself: ingodaudio links {}", model.id)
         } else {
             format!("ingodaudio install {}", model.id)
         };

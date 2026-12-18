@@ -41,18 +41,31 @@
 | **เพลง & BGM** | **คลังเสียง** |
 | ![](docs/images/th-music.png) | ![](docs/images/th-library.png) |
 
-### 🧠 โมเดล: แอปไม่แจกโมเดล ผู้ใช้โหลดเอง
+### 🧠 โมเดล: แอปไม่แจกโมเดล
 
-> **ตัวติดตั้งไม่มีโมเดลใดๆ อยู่ข้างใน** และ INGODSTUDIO ไม่ได้แจกจ่ายโมเดลของผู้อื่น โมเดลทุกตัวเป็นของเจ้าของเดิมและอยู่ใต้ไลเซนส์ของเจ้าของนั้น
-> ผู้ใช้เป็นคนเลือกโหลดเอง และต้องอ่านและยอมรับไลเซนส์ของแต่ละโมเดลเองก่อนใช้
+> **ตัวติดตั้งไม่มีโมเดลใดๆ อยู่ข้างใน** โมเดลทุกตัวเป็นของเจ้าของเดิมและอยู่ใต้ไลเซนส์ของเจ้าของนั้น ผู้ใช้ต้องอ่านและยอมรับไลเซนส์เองก่อนใช้
+> แอปติดตั้งให้เฉพาะโมเดลที่ไลเซนส์ให้เผยแพร่ต่อได้แค่ระบุที่มา และไม่พ่วงเงื่อนไขมาผูกแอป (MIT, Apache-2.0)
+> **โมเดลที่ไลเซนส์มีเงื่อนไขของตัวเอง ผู้ใช้โหลดเองจากต้นทาง** แอปไม่โหลดและไม่แจก เรามีแค่ลิงก์ให้กดด้านล่าง
 
-| กลุ่ม | โมเดล | วิธีได้มา |
-| --- | --- | --- |
-| โหลดเองเท่านั้น | **YuE2 3B** (CC BY-NC 4.0 + ขออนุญาตผู้สร้าง), **Drama-3 / Drama-3 Thai** (Fish Audio Community License) | แอป **ไม่โหลดให้** กดปุ่ม *หน้าดาวน์โหลด* ในแอป ไปโหลดจากหน้าทางการ แล้ววางไฟล์ในโฟลเดอร์เองตาม[คู่มือ ข้อ 7](docs/MANUAL.th.md#7-โมเดลที่ต้องโหลดเอง-drama-3-yue2) และต้องติ๊กยอมรับเงื่อนไขในหน้าตั้งค่า |
-| กดโหลดเองในแอป | OpenThai2.1 ASR Edge, Qwen3-ASR, VoxCPM2, ACE-Step 1.5 XL SFT, Stable Audio 3 Small-SFX / Medium, CAM++, Silero VAD | ไม่โหลดอะไรเองอัตโนมัติ ผู้ใช้กด **ติดตั้ง** ทีละตัว แอปดึงไฟล์ตรงจากหน้าสาธารณะต้นทาง: หน้าของเจ้าของโมเดล (OpenThai, CAM++, Silero) หรือหน้าไฟล์ GGUF ของ audio.cpp บน Hugging Face (Qwen3-ASR, VoxCPM2, ACE-Step, Stable Audio) หรือโหลดเองตามลิงก์ใน[คู่มือ ข้อ 8](docs/MANUAL.th.md) |
-| ไฟล์แปลงรูปแบบ | Beat This! (MIT), Bandit v2 (น้ำหนัก CC BY-SA 4.0) | ต้นฉบับไม่มีไฟล์ ONNX เราจึงแปลงและวางไว้ที่ [release `models-1`](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/tag/models-1) ตามไลเซนส์เดิมที่อนุญาตให้เผยแพร่ต่อ พร้อมระบุที่มา |
+#### ⬇ โหลดเองจากต้นทาง (แอปไม่โหลดให้)
 
-ไลเซนส์และเงื่อนไขทุกโมเดล: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · ห้ามใช้โคลนเสียงเพื่อแอบอ้างหรือหลอกลวง
+| โมเดล | ใช้ทำ | ลิงก์โหลด | ไลเซนส์ (ย่อ) |
+| --- | --- | --- | --- |
+| OpenThai2.1 ASR Edge | ถอดเสียงไทย (CPU) | [หน้าโมเดล](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205) · [ไฟล์ `onnx/` 5 ไฟล์](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205/tree/main/onnx) | OpenThai Community 1.1: ฟรีถ้ารายได้ต่ำกว่า 10M USD/ปี |
+| Stable Audio 3 Small-SFX | SFX (CPU ได้) | [หน้าโมเดล](https://huggingface.co/stabilityai/stable-audio-3-small-sfx) · [ไฟล์ GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Stable-Audio-3-Small-SFX-GGUF/stable-audio-3-small-sfx-q8_0.gguf) | Stability AI Community: ฟรีถ้ารายได้ต่ำกว่า 1M USD/ปี ใช้เชิงพาณิชย์ต้องลงทะเบียน + Gemma Terms |
+| Stable Audio 3 Medium | SFX / บรรยากาศ คุณภาพสูง | [หน้าโมเดล](https://huggingface.co/stabilityai/stable-audio-3-medium) · [ไฟล์ GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Stable-Audio-3-Medium-GGUF/stable-audio-3-medium-q8_0.gguf) | เหมือนข้างบน |
+| Bandit v2 multi | แยกพูด / ดนตรี / เอฟเฟกต์ | [หน้าโมเดล](https://github.com/kwatcharasupat/bandit-v2) · [ไฟล์ ONNX ที่เราแปลง](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/download/models-1/bandit-v2-multi.onnx) | น้ำหนัก CC BY-SA 4.0 (share-alike) |
+| Drama-3 Thai [Any GPU] / [Max] + runtime | เสียงไทยแบบละคร (การ์ด NVIDIA) | [huggingface.co/SanookAi/drama-3-thai](https://huggingface.co/SanookAi/drama-3-thai) | Fish Audio Community License 1.0 · ต้องติ๊กยอมรับในแอป |
+| Drama-3 ต้นฉบับ | เสียงพูด (แปลง GGUF เอง) | [huggingface.co/fishaudio/drama-3](https://huggingface.co/fishaudio/drama-3) | Fish Audio Community License 1.0 |
+| YuE2 3B | เพลงมีเนื้อร้อง (ตัวเลือกเสริม) | [huggingface.co/audio-cpp/Yue2-3B-GGUF](https://huggingface.co/audio-cpp/Yue2-3B-GGUF) | CC BY-NC 4.0 + สิทธิ์ครีเอเตอร์บุคคล บริษัทต้องขอไลเซนส์เอง · ต้องติ๊กยอมรับในแอป |
+
+โหลดแล้ววางไฟล์ตามที่อยู่ใน[คู่มือ ข้อ 7](docs/MANUAL.th.md#7-โมเดลที่ต้องโหลดเอง) แล้วกด **ตรวจอีกครั้ง** ในแอป (หรือ `ingodaudio links <id>` บอกลิงก์และที่วางทุกไฟล์)
+
+#### ✅ แอปติดตั้งให้ได้ (MIT / Apache-2.0)
+
+Qwen3-ASR, Silero VAD, CAM++, Beat This!, VoxCPM2, ACE-Step 1.5 XL SFT · กด **ติดตั้ง** ในหน้า ⚙ ตั้งค่า & โมเดล แอปโหลดจากต้นทาง (หรือโหลดเองตามลิงก์ใน[คู่มือ ข้อ 8](docs/MANUAL.th.md#8-โมเดลที่แอปติดตั้งให้-ไลเซนส์เปิด))
+
+ไลเซนส์ทุกโมเดล: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · ห้ามใช้โคลนเสียงเพื่อแอบอ้างหรือหลอกลวง
 
 ### สร้างจากซอร์ส
 
@@ -122,18 +135,31 @@ All jobs share one queue and run one at a time, one model in memory, never loade
 | **Library** | **Settings & models** |
 | ![](docs/images/en-library.png) | ![](docs/images/en-models.png) |
 
-### 🧠 Models: the app does not distribute models, you download them
+### 🧠 Models: the app does not distribute models
 
-> **The installer contains no models**, and INGODSTUDIO does not distribute other people's models. Every model belongs to its owner
-> and stays under its owner's license. You choose what to download, and you read and accept each model's license before you use it.
+> **The installer contains no models.** Every model belongs to its owner and stays under its owner's license; read and accept each one yourself.
+> The app installs only models whose license lets anyone pass them on with credit and puts no condition on the app (MIT, Apache-2.0).
+> **Models whose license carries its own conditions you download yourself from the source.** The app neither downloads nor hands them out; we only give the links below.
 
-| Group | Models | How you get them |
-| --- | --- | --- |
-| Download by hand only | **YuE2 3B** (CC BY-NC 4.0 + the creators' permission), **Drama-3 / Drama-3 Thai** (Fish Audio Community License) | The app **never downloads these**. Its *Download page* button opens the official page; you download the files and put them in the folder yourself ([manual, section 7](docs/MANUAL.en.md#7-models-you-download-yourself-drama-3-yue2)), and tick the license box in Settings |
-| You press Install in the app | OpenThai2.1 ASR Edge, Qwen3-ASR, VoxCPM2, ACE-Step 1.5 XL SFT, Stable Audio 3 Small-SFX / Medium, CAM++, Silero VAD | Nothing downloads on its own. You press **Install** on each one and the app fetches it straight from its public source: the model owner's page (OpenThai, CAM++, Silero) or the audio.cpp GGUF pages on Hugging Face (Qwen3-ASR, VoxCPM2, ACE-Step, Stable Audio), or you download it yourself from the links in the [manual, section 8](docs/MANUAL.en.md) |
-| Format conversions | Beat This! (MIT), Bandit v2 (weights CC BY-SA 4.0) | The originals have no ONNX file, so we converted them and host them in [release `models-1`](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/tag/models-1), as their licenses allow, with credit |
+#### ⬇ Download yourself from the source (the app does not download these)
 
-Every model's license and terms: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · Never use voice cloning to impersonate or deceive.
+| Model | Does | Links | License (short) |
+| --- | --- | --- | --- |
+| OpenThai2.1 ASR Edge | Thai speech to text (CPU) | [model page](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205) · [the 5 `onnx/` files](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205/tree/main/onnx) | OpenThai Community 1.1: free below USD 10M revenue a year |
+| Stable Audio 3 Small-SFX | Sound effects (CPU fine) | [model page](https://huggingface.co/stabilityai/stable-audio-3-small-sfx) · [GGUF file](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Stable-Audio-3-Small-SFX-GGUF/stable-audio-3-small-sfx-q8_0.gguf) | Stability AI Community: free below USD 1M revenue a year, register for commercial use, + Gemma Terms |
+| Stable Audio 3 Medium | Higher quality effects and ambience | [model page](https://huggingface.co/stabilityai/stable-audio-3-medium) · [GGUF file](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Stable-Audio-3-Medium-GGUF/stable-audio-3-medium-q8_0.gguf) | as above |
+| Bandit v2 multi | Splits speech / music / effects | [model page](https://github.com/kwatcharasupat/bandit-v2) · [our ONNX conversion](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/download/models-1/bandit-v2-multi.onnx) | weights CC BY-SA 4.0 (share-alike) |
+| Drama-3 Thai [Any GPU] / [Max] + runtime | Thai drama speech (NVIDIA GPU) | [huggingface.co/SanookAi/drama-3-thai](https://huggingface.co/SanookAi/drama-3-thai) | Fish Audio Community License 1.0 · tick Accept in the app |
+| Drama-3 original | Speech (convert to GGUF yourself) | [huggingface.co/fishaudio/drama-3](https://huggingface.co/fishaudio/drama-3) | Fish Audio Community License 1.0 |
+| YuE2 3B | Songs with lyrics (optional) | [huggingface.co/audio-cpp/Yue2-3B-GGUF](https://huggingface.co/audio-cpp/Yue2-3B-GGUF) | CC BY-NC 4.0 + individual creator permission; companies need their own license · tick Accept in the app |
+
+Put the files where the [manual, section 7](docs/MANUAL.en.md#7-models-you-download-yourself) says, then press **Check again** in the app (or run `ingodaudio links <id>` for every link and target path).
+
+#### ✅ The app can install these (MIT / Apache-2.0)
+
+Qwen3-ASR, Silero VAD, CAM++, Beat This!, VoxCPM2, ACE-Step 1.5 XL SFT · press **Install** in ⚙ Settings & Models and the app downloads them from their sources (or get them yourself from the links in the [manual, section 8](docs/MANUAL.en.md#8-models-the-app-installs-open-licenses)).
+
+Every model's license: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) · Never use voice cloning to impersonate or deceive.
 
 ### Build from source
 

@@ -1097,7 +1097,10 @@ fn settings_page() -> Html {
                                 if m.mismatched.is_empty() { <span class="badge ok">{ l.t("พร้อม", "ready") }</span> } else { <span class="badge warn">{ l.t("ไฟล์ต่างรุ่น", "other version") }</span> }
                             } else if m.manual {
                                 <div><span class="badge gold">{ l.t("โหลดเอง", "manual") }</span></div>
-                                <button class="ghost small" onclick={open(m.page.clone())}>{ with("external", l.t("หน้าดาวน์โหลด", "Download page")) }</button>{" "}
+                                <button class="ghost small" onclick={open(m.page.clone())}>{ with("external", l.t("หน้าโมเดล", "Model page")) }</button>{" "}
+                                { for m.files.iter().filter(|f| !f.url.is_empty()).map(|f| html! { <>
+                                    <button class="ghost small" title={f.url.clone()} onclick={open(f.url.clone())}>{ with("download", f.path.rsplit('/').next().unwrap_or("").to_string()) }</button>{" "}
+                                </> }) }
                                 <button class="ghost small" onclick={reveal(folder.clone())}>{ with("folder", l.t("โฟลเดอร์", "Folder")) }</button>{" "}
                                 <button class="ghost small" onclick={let r = reload.clone(); Callback::from(move |_| r.emit(()))}>{ with("refresh", l.t("ตรวจอีกครั้ง", "Check again")) }</button>
                             } else {
@@ -1108,7 +1111,7 @@ fn settings_page() -> Html {
                     </tr> }
                 }) }
             </table>
-            <p class="note">{ l.t("โมเดลที่ต้องโหลดเอง (Drama-3, YuE2): กดหน้าดาวน์โหลด โหลดไฟล์ตามชื่อในคู่มือ วางในโฟลเดอร์ แล้วกดตรวจอีกครั้ง แอปไม่โหลดให้", "Manual models (Drama-3, YuE2): open the download page, get the files named in the manual, put them in the folder and press Check again. The app does not download them") }</p>
+            <p class="note">{ l.t("แอปติดตั้งให้เฉพาะโมเดลที่ไลเซนส์ให้เผยแพร่ต่อได้และไม่พ่วงเงื่อนไขมาผูกแอป (MIT, Apache-2.0) ตัวที่มีป้าย โหลดเอง (OpenThai, Stable Audio, Bandit v2, Drama-3, YuE2) แอปไม่แจก: กดลิงก์ไฟล์หรือหน้าโมเดล โหลดผ่านเบราว์เซอร์ วางในโฟลเดอร์ แล้วกดตรวจอีกครั้ง อ่านไลเซนส์ของโมเดลก่อนใช้", "The app installs only models whose license lets anyone pass them on and puts no condition on the app (MIT, Apache-2.0). Models marked manual (OpenThai, Stable Audio, Bandit v2, Drama-3, YuE2) are not handed out by the app: open the file links or the model page, download in your browser, put the files in the folder and press Check again. Read each model's license first") }</p>
         </div>
     </> }
 }

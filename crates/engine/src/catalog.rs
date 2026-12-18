@@ -3,13 +3,20 @@
 //! The model catalog: one model family per job (scaled only by size), where each file lives under
 //! the shared Models folder, where it comes from, its size and SHA-256, and its license.
 //!
-//! `manual` models (Drama-3, YuE2) are never downloaded by the app: the person opens the model's
-//! page, downloads the files and puts them in the folder shown; the app only finds and checks them.
+//! The app downloads only models whose license lets anyone pass them on with credit and puts no
+//! condition of its own on the app (MIT, Apache-2.0). Every other model is `manual`: the person opens the link (the model's page, or the
+//! file's direct link), downloads the files and puts them in the folder shown; the app only finds and
+//! checks them. Drama-3 and YuE2 have no file links at all: their files come only from the owners'
+//! pages, after the person accepts the terms.
 
 use ingodaudio_contracts::{ModelEntry, ModelFile, Task};
 
-/// Where the app's own converted models are published (Beat This! ONNX, Bandit v2 ONNX).
+/// Where our ONNX conversions are published (Beat This! ONNX, Bandit v2 ONNX), for people to download.
 pub const RELEASE: &str = "https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/download/models-1";
+/// Models whose license limits who may use them or carries its own conditions to whoever hands
+/// them out: OpenThai Community License, Stability AI Community License + Gemma Terms, CC BY-SA
+/// (Bandit v2 weights, share-alike). Drama-3 and YuE2 are manual as well.
+pub const RESTRICTED: [&str; 4] = ["openthai-edge", "sa3-small-sfx", "sa3-medium", "bandit-v2"];
 pub const AUDIOCPP_TAG: &str = "v0.9.8-mr3-acemusic";
 
 fn hf(repo: &str, path: &str) -> String {
@@ -251,6 +258,10 @@ pub fn all() -> Vec<ModelEntry> {
     );
     yue.manual = true;
     yue.terms = Some("yue2".into());
+    // Licenses with their own conditions (revenue caps, registration): the person downloads these.
+    for model in list.iter_mut().filter(|m| RESTRICTED.contains(&m.id.as_str())) {
+        model.manual = true;
+    }
     list.extend([drama_any, drama_max, drama_runtime, drama_fish, yue]);
     list
 }
@@ -264,17 +275,22 @@ mod tests {
     use super::*;
 
     #[test]
-    fn ids_are_unique_and_manual_models_have_no_links() {
+    fn ids_are_unique_and_only_open_licenses_are_downloaded_by_the_app() {
         let list = all();
         let mut ids: Vec<_> = list.iter().map(|m| m.id.clone()).collect();
         ids.sort();
         ids.dedup();
         assert_eq!(ids.len(), list.len());
         for model in &list {
+            assert!(model.page.starts_with("https://"), "{}", model.id);
+            let open = ["MIT", "Apache-2.0"].iter().any(|l| model.license.starts_with(l));
             if model.manual {
-                assert!(model.files.iter().all(|f| f.url.is_empty()), "{} must not be downloaded by the app", model.id);
-                assert!(!model.page.is_empty());
+                assert!(model.files.iter().all(|f| f.url.is_empty() || f.url.starts_with("https://")), "{}", model.id);
+                if model.terms.is_some() {
+                    assert!(model.files.iter().all(|f| f.url.is_empty()), "{} only from its owner's page", model.id);
+                }
             } else {
+                assert!(open, "{} is downloaded by the app but its license is {}", model.id, model.license);
                 assert!(model.files.iter().all(|f| f.url.starts_with("https://")), "{}", model.id);
             }
         }

@@ -24,7 +24,7 @@ INGODAUDIO คือสตูดิโอเสียงที่รันใน
 2. เปิด INGODAUDIO → **⚙ ตั้งค่า & โมเดล**
 3. ตั้งโฟลเดอร์ **Models** (ถ้ามี INGODVDO อยู่แล้ว ชี้ไปโฟลเดอร์ Models เดียวกันได้ ไฟล์ที่มีอยู่ใช้ได้เลย ไม่โหลดซ้ำ) และโฟลเดอร์ **คลังเสียง**
 4. กด **ติดตั้ง audio.cpp (58 MB)** ชุดเดียวรันได้ทั้ง CPU และการ์ดจอ NVIDIA / AMD / Intel (Vulkan)
-5. กด **ติดตั้ง** ทีละโมเดลที่ต้องใช้ (ดูข้อ 8 ว่าเครื่องแบบไหนควรใช้ตัวไหน)
+5. กด **ติดตั้ง** ทีละโมเดลที่ต้องใช้ (ข้อ 8) ส่วนโมเดลที่มีป้าย **โหลดเอง** (OpenThai, Stable Audio, Bandit v2, Drama-3, YuE2) โหลดเองตามข้อ 7 · ข้อ 9 บอกว่าเครื่องแบบไหนควรใช้ตัวไหน
 
 ![หน้าตั้งค่า](images/th-settings.png)
 
@@ -126,19 +126,23 @@ Library\
 
 ---
 
-## 7. โมเดลที่ต้องโหลดเอง (Drama-3, YuE2)
+## 7. โมเดลที่ต้องโหลดเอง
 
-แอปรองรับการรัน แต่ **ไม่โหลดให้** เพราะเงื่อนไขของเจ้าของโมเดล ให้ผู้ใช้โหลดจากหน้าทางการด้วยบัญชีตัวเอง
+แอปรองรับการรัน แต่ **ไม่โหลดและไม่แจกโมเดลกลุ่มนี้** เพราะไลเซนส์มีเงื่อนไขของตัวเอง (จำกัดรายได้ ต้องลงทะเบียน ห้ามใช้เชิงพาณิชย์ หรือ share-alike ที่ผูกเงื่อนไขไปถึงผู้แจก) ผู้ใช้กดลิงก์ในแอปหรือในตารางนี้ โหลดผ่านเบราว์เซอร์เอง แล้วอ่านและยอมรับไลเซนส์เอง
 
 ![โมเดลโหลดเอง](images/th-manual-models.png)
 
-1. ในหน้าตั้งค่า กด **↗ หน้าดาวน์โหลด** อ่านเงื่อนไข แล้วโหลดไฟล์ตามตารางด้านล่าง
+1. ในหน้าตั้งค่า กดปุ่มชื่อไฟล์ (ลิงก์ไฟล์ตรง) หรือ **↗ หน้าโมเดล** อ่านเงื่อนไข แล้วโหลดไฟล์ตามตารางด้านล่าง
 2. กด **📂 โฟลเดอร์** วางไฟล์ตามชื่อในตาราง
 3. กด **ตรวจอีกครั้ง** ขึ้น "พร้อม" = ใช้ได้ (ขนาดไม่ตรงรุ่นที่ทดสอบจะขึ้น "ไฟล์ต่างรุ่น" แต่ยังลองใช้ได้)
-4. ติ๊ก **ยอมรับเงื่อนไข** แล้วกดบันทึก
+4. Drama-3 และ YuE2: ติ๊ก **ยอมรับเงื่อนไข** ในหน้าตั้งค่า แล้วกดบันทึก
 
 | โมเดล | หน้าดาวน์โหลด | วางที่ (ในโฟลเดอร์ Models) | เงื่อนไขย่อ |
 |---|---|---|---|
+| OpenThai2.1 ASR Edge (0.14 GB, CPU) | [หน้าโมเดล](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205) · ไฟล์ใน [`onnx/`](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205/tree/main/onnx) 5 ไฟล์ | `ASR\OpenThai2.1-ASR-Edge-20261205\onnx\` | OpenThai Community License 1.1: ฟรีถ้ารายได้ต่ำกว่า 10M USD/ปี |
+| Stable Audio 3 Small-SFX (1.68 GB, CPU ได้) | [หน้าโมเดล](https://huggingface.co/stabilityai/stable-audio-3-small-sfx) · [ไฟล์ GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Stable-Audio-3-Small-SFX-GGUF/stable-audio-3-small-sfx-q8_0.gguf) | `Audio\Stable-Audio-3-Small-SFX-GGUF\` | Stability AI Community License: ฟรีถ้ารายได้ต่ำกว่า 1M USD/ปี ใช้เชิงพาณิชย์ต้องลงทะเบียนกับ Stability + Gemma Terms · Powered by Stability AI |
+| Stable Audio 3 Medium (3.58 GB, การ์ดแรง) | [หน้าโมเดล](https://huggingface.co/stabilityai/stable-audio-3-medium) · [ไฟล์ GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Stable-Audio-3-Medium-GGUF/stable-audio-3-medium-q8_0.gguf) | `Audio\Stable-Audio-3-Medium-GGUF\` | เหมือนข้างบน |
+| Bandit v2 multi (149 MB) | [หน้าโมเดล (GitHub)](https://github.com/kwatcharasupat/bandit-v2) · น้ำหนักต้นฉบับ [Zenodo](https://zenodo.org/records/12701995) · [ไฟล์ ONNX ที่เราแปลง](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/download/models-1/bandit-v2-multi.onnx) | `Audio\bandit-v2-multi\bandit-v2-multi.onnx` | น้ำหนัก CC BY-SA 4.0 (share-alike: ใครแจกต่อต้องใช้ไลเซนส์เดียวกัน) โค้ด Apache-2.0 · Watcharasupat et al. |
 | Drama-3 Thai [Any GPU] (3.3 GB, การ์ด NVIDIA 4 GB+) | [huggingface.co/SanookAi/drama-3-thai](https://huggingface.co/SanookAi/drama-3-thai) | `TTS\drama-3-thai\drama3-thai-anygpu-4gb.gguf` | Fish Audio Community License 1.0: เสียงตัวเองหรือได้รับยินยอม ห้ามแอบอ้าง ห้ามนำผลไปฝึกโมเดลเสียง รายได้ต่ำกว่า 500K USD/ปี · Built with Fish Audio |
 | Drama-3 Thai [Max] (12.7 GB, การ์ด NVIDIA 12 GB+) | [huggingface.co/SanookAi/drama-3-thai](https://huggingface.co/SanookAi/drama-3-thai) | `TTS\drama-3-thai\drama3-thai-max-12gb.gguf` | เหมือนข้างบน |
 | Drama-3 runtime (ต้องมีคู่กับ Drama-3 Thai) | [huggingface.co/SanookAi/drama-3-thai](https://huggingface.co/SanookAi/drama-3-thai) | แตก zip ให้ได้ `TTS\drama-3-thai\runtime\audiocpp_server.exe` (พร้อม DLL CUDA 12) | Apache-2.0 · DLL CUDA: NVIDIA EULA |
@@ -147,22 +151,18 @@ Library\
 
 ---
 
-## 8. โมเดลที่แอปโหลดให้ (ลิงก์ Hugging Face)
+## 8. โมเดลที่แอปติดตั้งให้ (ไลเซนส์เปิด)
 
-กด **ติดตั้ง** ในแอปได้เลย หรือโหลดเองแล้ววางตามที่อยู่ในตาราง แอปตรวจขนาดและ SHA-256 ทุกไฟล์
+โมเดลกลุ่มนี้ไลเซนส์อนุญาตให้เผยแพร่ต่อได้ถ้าระบุที่มา และไม่พ่วงเงื่อนไขมาผูกแอป (MIT, Apache-2.0) กด **ติดตั้ง** ในแอปได้เลย แอปโหลดจากต้นทางในตาราง หรือโหลดเองแล้ววางตามที่อยู่ในตาราง แอปตรวจขนาดและ SHA-256 ทุกไฟล์
 
 | โมเดล | ใช้ทำ | ขนาด | ไลเซนส์ | หน้าโมเดล | ไฟล์ → วางที่ (ในโฟลเดอร์ Models) |
 |---|---|---|---|---|---|
-| OpenThai2.1 ASR Edge | ถอดเสียงไทย (CPU) | 0.14 GB | OpenThai Community 1.1 (ฟรีถ้ารายได้ต่ำกว่า 10M USD) | [HF](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205) | ไฟล์ใน [`onnx/`](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205/tree/main/onnx) 5 ไฟล์ → `ASR\OpenThai2.1-ASR-Edge-20261205\onnx\` |
 | Qwen3-ASR 1.7B Q8_0 | ถอดเสียง 30 ภาษา | 2.47 GB | Apache-2.0 | [HF](https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/Qwen3-ASR-1.7B-GGUF) | [qwen3-asr-1.7b-q8_0.gguf](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Qwen3-ASR-1.7B-GGUF/qwen3-asr-1.7b-q8_0.gguf) → `ASR\Qwen3-ASR-1.7B-GGUF\` |
 | Silero VAD v5 | หาช่วงที่มีคนพูด | 2 MB | MIT | [GitHub](https://github.com/snakers4/silero-vad) | [silero_vad.onnx](https://github.com/snakers4/silero-vad/raw/master/src/silero_vad/data/silero_vad.onnx) → `Audio\Silero-VAD\` |
 | CAM++ zh_en | แยกผู้พูด / จับคู่ตัวละคร / วัดเสียงเหมือน | 28 MB | Apache-2.0 | [ModelScope](https://www.modelscope.cn/models/iic/speech_campplus_sv_zh_en_16k-common_advanced) | [ONNX (sherpa-onnx)](https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx) → `Audio\CAMPlusPlus\` |
 | Beat This! final0 | beat / downbeat / BPM | 83 MB | MIT | [GitHub](https://github.com/CPJKU/beat_this) | [beat_this_final0.onnx](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/download/models-1/beat_this_final0.onnx) (แปลงเป็น ONNX โดยเรา) → `Audio\Beat-This\` |
 | VoxCPM2 Q8_0 | ออกแบบ / โคลน / พูดบท | 2.96 GB | Apache-2.0 (ห้ามแอบอ้าง-หลอกลวง) | [HF](https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/VoxCPM2-GGUF) | [voxcpm2-q8_0.gguf](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/VoxCPM2-GGUF/voxcpm2-q8_0.gguf) → `TTS\VoxCPM2\` |
 | ACE-Step 1.5 XL SFT Q8 DiT | เพลง + BGM | 10.7 GB | MIT | [HF (ต้นฉบับ)](https://huggingface.co/ACE-Music/acestep-v15-xl-sft) | [ace-step-1.5-xl-sft-q8dit.gguf](https://huggingface.co/CaptainArni/audio.cpp-gguf/resolve/main/ACE-Step1.5-GGUF/xl-sft-q8dit/ace-step-1.5-xl-sft-q8dit.gguf) → `Audio\ACE-Step-1.5-XL-SFT-GGUF\` |
-| Stable Audio 3 Small-SFX Q8_0 | SFX (CPU ได้) | 1.68 GB | Stability AI Community (ฟรีถ้ารายได้ต่ำกว่า 1M USD) + Gemma Terms | [HF](https://huggingface.co/stabilityai/stable-audio-3-small-sfx) | [GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Stable-Audio-3-Small-SFX-GGUF/stable-audio-3-small-sfx-q8_0.gguf) → `Audio\Stable-Audio-3-Small-SFX-GGUF\` |
-| Stable Audio 3 Medium Q8_0 | SFX / บรรยากาศ คุณภาพสูง | 3.58 GB | เหมือนข้างบน | [HF](https://huggingface.co/stabilityai/stable-audio-3-medium) | [GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Stable-Audio-3-Medium-GGUF/stable-audio-3-medium-q8_0.gguf) → `Audio\Stable-Audio-3-Medium-GGUF\` |
-| Bandit v2 multi | แยกพูด / ดนตรี / เอฟเฟกต์ | 149 MB | weights CC BY-SA 4.0, code Apache-2.0 | [GitHub](https://github.com/kwatcharasupat/bandit-v2) | [bandit-v2-multi.onnx](https://github.com/InTechWeTrust/INGODAUDIO-BY-INGODSTUDIO/releases/download/models-1/bandit-v2-multi.onnx) (แปลงเป็น ONNX โดยเรา) → `Audio\bandit-v2-multi\` |
 | audio.cpp v0.9.8-mr3-acemusic | ตัวรัน GGUF (CPU + Vulkan) | 58 MB | Apache-2.0 (ShugoAI) | [GitHub](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.8-mr3-acemusic) | `audio-v0.9.8-mr3-acemusic-bin-windows-x64-vulkan-portable.zip` → `Runtime\audio.cpp\` |
 
 ---
