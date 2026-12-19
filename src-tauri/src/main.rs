@@ -4,13 +4,17 @@
 //! The INGODAUDIO window: Tauri 2 with a Yew page. Every command is a thin call into
 //! `ingodaudio-engine`; jobs go to the one shared queue.
 
-use ingodaudio_contracts::{Character, JobInfo, JobRequest, LibraryIndex, ModelEntry, Settings};
-use ingodaudio_engine::{Engine, audiocpp, models, queue::Queue};
+use ingodaudio_contracts::{AccountModel, Character, DeviceCode, JobInfo, JobRequest, LibraryIndex, ModelEntry, Settings};
+use ingodaudio_engine::{Engine, agent, audiocpp, models, queue::Queue};
+use ingodaudio_godo::Session;
 use serde_json::{Value, json};
 use std::{
     collections::HashMap,
     path::{Path, PathBuf},
-    sync::{Arc, Mutex},
+    sync::{
+        Arc, Mutex,
+        atomic::{AtomicBool, Ordering},
+    },
 };
 use tauri::{Manager, State};
 use tauri_plugin_dialog::DialogExt;
@@ -20,6 +24,20 @@ struct App {
     settings_file: PathBuf,
     /// Download progress per model id: (got, total, error).
     installs: Arc<Mutex<HashMap<String, (u64, u64, String)>>>,
+    /// Asks GODO's running turn to stop after the step in hand.
+    godo_stop: Arc<AtomicBool>,
+    /// One GODO turn at a time.
+    godo_busy: Arc<AtomicBool>,
+    /// The ChatGPT sign-in in progress: its code, and how it ended.
+    login: Arc<Mutex<Login>>,
+}
+
+#[derive(Default, Clone, serde::Serialize)]
+struct Login {
+    code: Option<DeviceCode>,
+    running: bool,
+    error: String,
+    cancel: bool,
 }
 
 type Answer<T> = Result<T, String>;
@@ -191,6 +209,135 @@ async fn pick_folder(handle: tauri::AppHandle) -> Answer<Option<String>> {
     Ok(picked.and_then(|p| p.into_path().ok()).map(|p| p.display().to_string()))
 }
 
+// ---- GODO ----
+
+/// The chat to show: the one asked for, else the latest, else a new one (saved on its first message).
+#[tauri::command]
+fn godo_open(app: State<App>, id: Option<String>) -> Answer<Session> {
+    if let Some(id) = id {
+        return agent::load(&app.settings_file, &id).or_else(|_| Ok(Session::new(id)));
+    }
+    match agent::chats(&app.settings_file).first() {
+        Some(chat) => agent::load(&app.settings_file, &chat.id).map_err(err),
+        None => Ok(Session::new(agent::new_id())),
+    }
+}
+
+#[tauri::command]
+fn godo_new() -> Session {
+    Session::new(agent::new_id())
+}
+
+#[tauri::command]
+fn godo_chats(app: State<App>) -> Vec<agent::Chat> {
+    agent::chats(&app.settings_file)
+}
+
+#[tauri::command]
+fn godo_delete(app: State<App>, id: String) -> Answer<()> {
+    agent::delete(&app.settings_file, &id).map_err(err)
+}
+
+#[tauri::command]
+fn godo_stop(app: State<App>) {
+    app.godo_stop.store(true, Ordering::SeqCst);
+}
+
+/// One GODO turn, off the window's thread. The chat file is saved after every step, so the window
+/// follows the turn by reading it again (`godo_open`).
+async fn godo_turn(app: &App, work: impl FnOnce(&agent::Desk) -> anyhow::Result<agent::Turn> + Send + 'static) -> Answer<agent::Turn> {
+    if app.godo_busy.swap(true, Ordering::SeqCst) {
+        return Err("GODO is still working on the last message".into());
+    }
+    let (settings_file, queue, stop, busy) = (app.settings_file.clone(), app.queue.clone(), app.godo_stop.clone(), app.godo_busy.clone());
+    let result = tauri::async_runtime::spawn_blocking(move || {
+        let progress = |_: &Session| {};
+        let desk = agent::Desk { settings_file: &settings_file, queue: &queue, stop: &stop, progress: &progress };
+        let result = work(&desk);
+        busy.store(false, Ordering::SeqCst);
+        result
+    })
+    .await;
+    match result {
+        Ok(turn) => turn.map_err(err),
+        Err(e) => {
+            app.godo_busy.store(false, Ordering::SeqCst);
+            Err(e.to_string())
+        }
+    }
+}
+
+#[tauri::command]
+async fn godo_say(app: State<'_, App>, id: String, message: String, autopilot: bool) -> Answer<agent::Turn> {
+    godo_turn(&app, move |desk| agent::talk(desk, Some(&id), &message, autopilot)).await
+}
+
+#[tauri::command]
+async fn godo_answer(app: State<'_, App>, id: String, approve: bool, autopilot: bool) -> Answer<agent::Turn> {
+    godo_turn(&app, move |desk| agent::answer(desk, &id, approve, autopilot)).await
+}
+
+// ---- GODO's brain ----
+
+#[tauri::command]
+fn brain_status() -> Value {
+    json!(ingodaudio_brain::account())
+}
+
+/// Start the ChatGPT device sign-in; `brain_login_state` shows the link and the code.
+#[tauri::command]
+fn brain_login(app: State<App>) -> Answer<()> {
+    {
+        let mut login = app.login.lock().map_err(|e| e.to_string())?;
+        if login.running {
+            return Ok(());
+        }
+        *login = Login { running: true, ..Default::default() };
+    }
+    let login = app.login.clone();
+    std::thread::spawn(move || {
+        let shown = login.clone();
+        let asked = login.clone();
+        let result = ingodaudio_brain::chatgpt::device_login(
+            |code| {
+                if let Ok(mut state) = shown.lock() {
+                    state.code = Some(code.clone());
+                }
+                let _ = std::process::Command::new("rundll32").args(["url.dll,FileProtocolHandler", &code.url]).spawn();
+            },
+            || asked.lock().map(|s| s.cancel).unwrap_or(true),
+        );
+        if let Ok(mut state) = login.lock() {
+            state.running = false;
+            state.code = None;
+            state.error = result.err().map(|e| format!("{e:#}")).unwrap_or_default();
+        }
+    });
+    Ok(())
+}
+
+#[tauri::command]
+fn brain_login_state(app: State<App>) -> Answer<Login> {
+    app.login.lock().map(|l| l.clone()).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn brain_login_cancel(app: State<App>) {
+    if let Ok(mut login) = app.login.lock() {
+        login.cancel = true;
+    }
+}
+
+#[tauri::command]
+fn brain_logout() -> Answer<()> {
+    ingodaudio_brain::chatgpt::logout().map_err(err)
+}
+
+#[tauri::command]
+async fn brain_models() -> Answer<Vec<AccountModel>> {
+    tauri::async_runtime::spawn_blocking(ingodaudio_brain::chatgpt::models).await.map_err(|e| e.to_string())?.map_err(err)
+}
+
 fn allow_library(handle: &tauri::AppHandle, engine: &Engine) {
     let root = PathBuf::from(&engine.settings.library_root);
     if std::fs::create_dir_all(&root).is_ok() {
@@ -199,12 +346,20 @@ fn allow_library(handle: &tauri::AppHandle, engine: &Engine) {
 }
 
 fn main() {
+    agent::init();
     let settings_file = ingodaudio_engine::settings::default_file();
     let file = settings_file.clone();
     let queue = Queue::start(move || Engine::load(Some(&file)));
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .manage(App { queue, settings_file: settings_file.clone(), installs: Arc::default() })
+        .manage(App {
+            queue,
+            settings_file: settings_file.clone(),
+            installs: Arc::default(),
+            godo_stop: Arc::default(),
+            godo_busy: Arc::default(),
+            login: Arc::default(),
+        })
         .setup(move |app| {
             if let Ok(engine) = Engine::load(Some(&settings_file)) {
                 if !settings_file.is_file() {
@@ -216,7 +371,8 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             info, save_settings, models_list, install, installs, library, create_character, set_master, trash, submit, jobs, cancel, clear_jobs,
-            read_text, reveal, open_url, pick_file, pick_folder
+            read_text, reveal, open_url, pick_file, pick_folder, godo_open, godo_new, godo_chats, godo_delete, godo_stop, godo_say,
+            godo_answer, brain_status, brain_login, brain_login_state, brain_login_cancel, brain_logout, brain_models
         ])
         .run(tauri::generate_context!())
         .expect("run INGODAUDIO");

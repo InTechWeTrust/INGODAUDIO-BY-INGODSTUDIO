@@ -6,7 +6,8 @@
 use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
 use ingodaudio_contracts::{Device, DramaEdition, JobRequest, SoundKind};
-use ingodaudio_engine::{Engine, audiocpp, hardware, jobs, models};
+use ingodaudio_contracts::{BrainProvider, Effort};
+use ingodaudio_engine::{Engine, agent, audiocpp, hardware, jobs, models, queue::Queue};
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 
@@ -136,6 +137,54 @@ enum Command {
     },
     /// Speech, music and effects out of a video or a mix.
     Separate { file: PathBuf },
+    /// Talk to GODO, the in-app agent. It works the library and the jobs step by step and asks
+    /// before any step that loads a model, unless --autopilot.
+    Godo {
+        /// What you want, in your own words. Leave out with --approve or --decline.
+        message: Option<String>,
+        /// Continue a chat (its id from an earlier answer).
+        #[arg(long)]
+        chat: Option<String>,
+        /// Run the steps GODO is waiting on.
+        #[arg(long, conflicts_with = "decline")]
+        approve: bool,
+        /// Refuse the steps GODO is waiting on.
+        #[arg(long)]
+        decline: bool,
+        /// Run every step without asking.
+        #[arg(long)]
+        autopilot: bool,
+    },
+    /// GODO's brain: the connected ChatGPT account (GPT-6-Luna, high effort, by default) or a model on this PC.
+    Brain {
+        #[command(subcommand)]
+        action: BrainAction,
+    },
+}
+
+#[derive(Subcommand)]
+enum BrainAction {
+    /// Which brain GODO uses and whether a ChatGPT account is connected.
+    Status,
+    /// Connect a ChatGPT account: open the link, sign in and enter the code shown.
+    Login,
+    /// Forget the connected ChatGPT account.
+    Logout,
+    /// The models the connected ChatGPT account may use.
+    Models,
+    /// Use a model of the ChatGPT account, e.g. `brain use gpt-6-luna --effort high`.
+    Use {
+        model: String,
+        #[arg(long, default_value = "high")]
+        effort: String,
+    },
+    /// Use a model on this PC behind an OpenAI-compatible endpoint.
+    Local {
+        #[arg(long, default_value = ingodaudio_contracts::brain::DEFAULT_LOCAL_URL)]
+        url: String,
+        #[arg(long, default_value = ingodaudio_contracts::brain::DEFAULT_LOCAL_MODEL)]
+        model: String,
+    },
 }
 
 fn main() {
@@ -152,6 +201,7 @@ fn main() {
 }
 
 fn run(cli: Cli) -> Result<()> {
+    agent::init();
     let mut engine = Engine::load(cli.settings.as_deref())?;
     let out = |value: Value, text: String| {
         if cli.json {
@@ -316,6 +366,98 @@ fn run(cli: Cli) -> Result<()> {
             job(JobRequest::Sfx { prompt, duration_s: seconds, model, takes, seed, title }, &engine)?;
         }
         Command::Separate { file } => job(JobRequest::Separate { file: path(&file) }, &engine)?,
+        Command::Godo { message, chat, approve, decline, autopilot } => {
+            let settings_file = engine.settings_file.clone();
+            let file = settings_file.clone();
+            let queue = Queue::start(move || Engine::load(Some(&file)));
+            let stop = std::sync::atomic::AtomicBool::new(false);
+            let quiet = cli.json;
+            let shown = std::sync::Mutex::new(0usize);
+            let progress = move |session: &ingodaudio_godo::Session| {
+                if quiet {
+                    return;
+                }
+                let mut seen = shown.lock().expect("lines shown");
+                for line in session.lines.iter().skip(*seen) {
+                    eprintln!("{}", godo_line(line));
+                }
+                *seen = session.lines.len();
+            };
+            let desk = agent::Desk { settings_file: &settings_file, queue: &queue, stop: &stop, progress: &progress };
+            let turn = if approve || decline {
+                let chat = chat.context("--approve and --decline need --chat")?;
+                agent::answer(&desk, &chat, approve, autopilot)?
+            } else {
+                let message = message.context("Write a message to GODO")?;
+                agent::talk(&desk, chat.as_deref(), &message, autopilot)?
+            };
+            let text = match &turn.outcome {
+                ingodaudio_godo::Outcome::Approval { steps } => format!(
+                    "\nGODO waits for you: {}\nRun them: ingodaudio godo --chat {} --approve   (or --decline)",
+                    steps.iter().map(|s| s.request().to_string()).collect::<Vec<_>>().join(" · "),
+                    turn.session.id
+                ),
+                other => format!("\n[{}] chat {}", serde_json::to_value(other).ok().and_then(|v| v["state"].as_str().map(str::to_owned)).unwrap_or_default(), turn.session.id),
+            };
+            out(json!(turn), text);
+        }
+        Command::Brain { action } => match action {
+            BrainAction::Status => {
+                let account = ingodaudio_brain::account();
+                out(
+                    json!({"brain": engine.settings.brain, "account": account}),
+                    format!(
+                        "GODO's brain: {}\nChatGPT: {}",
+                        engine.settings.brain.title(),
+                        if account.signed_in { format!("connected ({} · {})", account.email, account.plan) } else { "not connected — ingodaudio brain login".into() }
+                    ),
+                );
+            }
+            BrainAction::Login => {
+                let json_out = cli.json;
+                ingodaudio_brain::chatgpt::device_login(
+                    |code| {
+                        if json_out {
+                            println!("{}", json!({"open": code.url, "code": code.code}));
+                        } else {
+                            println!("Open {} , sign in to ChatGPT and enter the code: {}", code.url, code.code);
+                        }
+                    },
+                    || false,
+                )?;
+                let account = ingodaudio_brain::account();
+                out(json!(account), format!("Connected: {} ({})", account.email, account.plan));
+            }
+            BrainAction::Logout => {
+                ingodaudio_brain::chatgpt::logout()?;
+                out(json!({"ok": true}), "ChatGPT account forgotten".into());
+            }
+            BrainAction::Models => {
+                let list = ingodaudio_brain::chatgpt::models()?;
+                let text = list
+                    .iter()
+                    .map(|m| format!("{:16} {} — efforts: {}", m.id, m.title, m.efforts.iter().map(|e| e.as_str()).collect::<Vec<_>>().join(", ")))
+                    .collect::<Vec<_>>()
+                    .join("\n");
+                out(json!(list), text);
+            }
+            BrainAction::Use { model, effort } => {
+                engine.settings.brain.provider = BrainProvider::Chatgpt;
+                engine.settings.brain.model = model.trim().to_owned();
+                engine.settings.brain.effort = Effort::parse(&effort).with_context(|| format!("Unknown effort {effort}"))?;
+                engine.settings.brain.validate().map_err(anyhow::Error::msg)?;
+                engine.save()?;
+                out(json!(engine.settings.brain), format!("GODO's brain: {}", engine.settings.brain.title()));
+            }
+            BrainAction::Local { url, model } => {
+                engine.settings.brain.provider = BrainProvider::Local;
+                engine.settings.brain.local_url = url;
+                engine.settings.brain.local_model = model;
+                engine.settings.brain.validate().map_err(anyhow::Error::msg)?;
+                engine.save()?;
+                out(json!(engine.settings.brain), format!("GODO's brain: {}", engine.settings.brain.title()));
+            }
+        },
     }
     Ok(())
 }
@@ -355,4 +497,16 @@ fn doctor(engine: &Engine) -> Vec<(String, bool, String)> {
         report.push((format!("model {}", model.id), (model.installed && model.mismatched.is_empty()) || model.manual, note));
     }
     report
+}
+
+/// One line of a GODO chat as the terminal shows it.
+fn godo_line(line: &ingodaudio_godo::Line) -> String {
+    match line.who {
+        ingodaudio_godo::Who::Person => format!("you  › {}", line.text),
+        ingodaudio_godo::Who::Godo => format!("GODO › {}", line.text),
+        ingodaudio_godo::Who::Step => {
+            let text: String = line.text.chars().take(240).collect();
+            format!("     {} {} {text}", if line.failed { "✗" } else { "✓" }, line.op.as_deref().unwrap_or("?"))
+        }
+    }
 }

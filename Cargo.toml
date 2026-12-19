@@ -7,6 +7,8 @@ members = [
     "crates/asr",
     "crates/analysis",
     "crates/library",
+    "crates/brain",
+    "crates/godo",
     "crates/engine",
     "crates/cli",
     "src-tauri",
@@ -19,12 +21,14 @@ default-members = [
     "crates/asr",
     "crates/analysis",
     "crates/library",
+    "crates/brain",
+    "crates/godo",
     "crates/engine",
     "crates/cli",
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "BUSL-1.1"
 authors = ["INGODSTUDIO"]
@@ -45,6 +49,8 @@ ingodaudio-contracts = { path = "crates/contracts" }
 ingodaudio-analysis = { path = "crates/analysis" }
 ingodaudio-library = { path = "crates/library" }
 ingodaudio-engine = { path = "crates/engine" }
+ingodaudio-brain = { path = "crates/brain" }
+ingodaudio-godo = { path = "crates/godo" }
 
 [profile.release]
 lto = "thin"

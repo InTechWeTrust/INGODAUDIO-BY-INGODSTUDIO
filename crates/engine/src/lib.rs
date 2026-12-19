@@ -7,7 +7,9 @@
 //! - [`audiocpp`]: the one audio.cpp build (Vulkan portable: CPU and any GPU) every GGUF model runs on
 //! - [`jobs`]: transcribe, analyze, voices, music, effects, stems
 //! - [`queue`]: one job at a time per machine (one model loaded), jobs of the same model together
+//! - [`agent`]: GODO, the in-app agent, working the library and the queue for the person
 
+pub mod agent;
 pub mod audiocpp;
 pub mod catalog;
 pub mod hardware;

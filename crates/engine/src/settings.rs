@@ -16,6 +16,11 @@ pub fn default_file() -> PathBuf {
     base.join("INGODAUDIO").join("settings.json")
 }
 
+/// The app's own folder, `%APPDATA%\INGODAUDIO`, whatever settings file is in use.
+pub fn app_dir() -> PathBuf {
+    std::env::var_os("APPDATA").map(PathBuf::from).unwrap_or_else(|| home().join(".config")).join("INGODAUDIO")
+}
+
 fn home() -> PathBuf {
     std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME")).map(PathBuf::from).unwrap_or_else(|| PathBuf::from("."))
 }

@@ -1,4 +1,4 @@
-# INGODAUDIO 0.1.0 manual (English)
+# INGODAUDIO 0.2.0 manual (English)
 
 [คู่มือภาษาไทย](MANUAL.th.md)
 
@@ -210,6 +210,21 @@ ingodaudio library --json
 ```
 
 `ingodaudio doctor` checks everything a job needs (FFmpeg, audio.cpp, the library, model files) without running a model.
+
+---
+
+## 10.1 GODO, the in-app agent
+
+![](images/th-godo.png)
+
+Press the round button at the bottom right and ask in plain words, e.g. “add a character Auntie Daeng, a som tam vendor, design her voice and have her say: here comes your som tam”. GODO adds the character, queues the jobs, waits for them and tells you where the files are.
+
+- Model work (transcribe, design/clone voices, speak, music, effects, stems) and stopping a job **ask first**: press Allow / Decline, or tick **Autopilot**.
+- GODO cannot change settings, download models or delete files.
+- **Brain**: Settings & Models → GODO's brain. Default **GPT-6-Luna, high effort**, on your own ChatGPT account: press **Connect ChatGPT account**; the app opens OpenAI's page and shows a one-time code to enter after you sign in (no Codex CLI, the app never sees your password). Or pick an OpenAI-compatible model on this PC.
+- From the command line: `ingodaudio brain login`, then `ingodaudio godo "a 3-second door slam"`.
+
+Everything about GODO: [GODO.md](GODO.md)
 
 ---
 

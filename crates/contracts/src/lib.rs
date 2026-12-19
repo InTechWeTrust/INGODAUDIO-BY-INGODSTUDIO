@@ -7,6 +7,9 @@
 //! every character has `character.json`, and the library root has `library-index.json` that lists
 //! everything for apps that only want to read.
 
+pub mod brain;
+
+pub use brain::{AccountModel, BrainProvider, BrainSettings, ChatgptAccount, DeviceCode, Effort};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -378,6 +381,10 @@ pub struct Settings {
     /// The local API (127.0.0.1 only) is on.
     pub api: bool,
     pub api_port: u16,
+    /// GODO's brain (GPT-6-Luna, high effort, by default).
+    pub brain: BrainSettings,
+    /// The person's own standing instructions for GODO.
+    pub godo_instructions: String,
 }
 
 impl Default for Settings {
@@ -394,6 +401,8 @@ impl Default for Settings {
             language: "th".into(),
             api: false,
             api_port: 7071,
+            brain: BrainSettings::default(),
+            godo_instructions: String::new(),
         }
     }
 }

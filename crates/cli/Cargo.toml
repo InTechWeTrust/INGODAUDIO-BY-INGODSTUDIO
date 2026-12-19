@@ -16,3 +16,5 @@ clap = { version = "4", features = ["derive"] }
 ingodaudio-contracts.workspace = true
 ingodaudio-library.workspace = true
 ingodaudio-engine.workspace = true
+ingodaudio-godo.workspace = true
+ingodaudio-brain.workspace = true

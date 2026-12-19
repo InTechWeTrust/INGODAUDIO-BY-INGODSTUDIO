@@ -1,0 +1,11 @@
+[package]
+name = "ingodaudio-godo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "GODO, the in-app agent of INGODAUDIO (the same loop as INGODVDO's)"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true

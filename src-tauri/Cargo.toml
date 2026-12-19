@@ -20,5 +20,7 @@ serde_json.workspace = true
 ingodaudio-contracts.workspace = true
 ingodaudio-library.workspace = true
 ingodaudio-engine.workspace = true
+ingodaudio-godo.workspace = true
+ingodaudio-brain.workspace = true
 tauri = { version = "2", features = ["protocol-asset"] }
 tauri-plugin-dialog = "2"

@@ -1,4 +1,4 @@
-# INGODAUDIO · v0.1.0
+# INGODAUDIO · v0.2.0
 
 ![INGOD Studio](docs/images/banner.png)
 
@@ -17,6 +17,7 @@
 - 💥 **SFX**: Stable Audio 3 Small-SFX (เร็วกว่าเวลาจริงบน CPU) / Medium
 - ✂️ **แยกเสียง**: พูด / ดนตรี / เอฟเฟกต์ ออกจากวิดีโอ (Bandit v2)
 - 📚 **คลังเสียง**: ทุกไฟล์มีบัตร .json (โมเดล ไลเซนส์ seed การยินยอม ผลวิเคราะห์) และ `library-index.json` ให้แอปอื่นใช้
+- 🤖 **โกโด (GODO)** ผู้ช่วยในแอป ตัวเดียวกับ INGODVDO: สั่งเป็นภาษาคน เช่น “สร้างตัวละคร ป้าแดง ออกแบบเสียง แล้วให้พูดสองประโยค” โกโดทำให้ทีละขั้นและถามก่อนทุกงานที่โหลดโมเดล · สมองค่าเริ่มต้น **GPT-6-Luna (high)** ในบัญชี ChatGPT ของคุณเอง หรือโมเดลในเครื่อง · [คู่มือ GODO](docs/GODO.md)
 
 งานทั้งหมดเข้าคิวเดียว ทำทีละงาน โมเดลอยู่ในหน่วยความจำทีละตัว ไม่โหลดซ้ำ โฟลเดอร์ Models ใช้ร่วมกับ INGODVDO ได้
 
@@ -40,6 +41,8 @@
 | ![](docs/images/th-transcribe.png) | ![](docs/images/th-voices.png) |
 | **เพลง & BGM** | **คลังเสียง** |
 | ![](docs/images/th-music.png) | ![](docs/images/th-library.png) |
+| **โกโด (GODO)** | |
+| ![](docs/images/th-godo.png) | |
 
 ### 🧠 โมเดล: แอปไม่แจกโมเดล
 
@@ -83,7 +86,7 @@ cd src-tauri; cargo tauri build              # ตัวติดตั้ง Wi
 
 ### ยังไม่มีในรุ่นนี้
 
-ล้างเสียงรบกวน (DeepFilterNet3), แยกเสียงร้องออกจากเพลง, แปลซับ (GODO) · ไม่มีแปลงเสียง (voice conversion) และซับสดในรุ่น 1
+ล้างเสียงรบกวน (DeepFilterNet3), แยกเสียงร้องออกจากเพลง, บันทึกซับที่แปลเป็นไฟล์ (ตอนนี้ให้โกโดอ่านซับแล้วแปลในแชตได้) · ไม่มีแปลงเสียง (voice conversion) และซับสดในรุ่น 1
 
 ### ไลเซนส์
 
@@ -111,6 +114,7 @@ cd src-tauri; cargo tauri build              # ตัวติดตั้ง Wi
 - 💥 **Sound effects**: Stable Audio 3 Small-SFX (faster than real time on a CPU) / Medium
 - ✂️ **Stems**: speech / music / effects out of a video (Bandit v2)
 - 📚 **Library**: every file has a .json card (model, license, seed, consent, analysis) and `library-index.json` lists it all for other apps
+- 🤖 **GODO**, the in-app agent (the same as INGODVDO's): ask in plain words, e.g. “add a character, design a voice and have her say two lines”; GODO works step by step and asks before any model work · default brain **GPT-6-Luna (high)** on your own ChatGPT account, or a model on this PC · [GODO guide](docs/GODO.md)
 
 All jobs share one queue and run one at a time, one model in memory, never loaded twice. The Models folder can be shared with INGODVDO.
 
@@ -134,6 +138,8 @@ All jobs share one queue and run one at a time, one model in memory, never loade
 | ![](docs/images/en-transcribe.png) | ![](docs/images/en-voices.png) |
 | **Library** | **Settings & models** |
 | ![](docs/images/en-library.png) | ![](docs/images/en-models.png) |
+| **GODO** | |
+| ![](docs/images/th-godo.png) | |
 
 ### 🧠 Models: the app does not distribute models
 
@@ -177,7 +183,7 @@ Real-file tests and measured times: [docs/TESTS.md](docs/TESTS.md) · plan and m
 
 ### Not in this version
 
-Noise removal (DeepFilterNet3), vocal / instrumental split of songs, subtitle translation (GODO) · no voice conversion and no live captions in v1.
+Noise removal (DeepFilterNet3), vocal / instrumental split of songs, saving translated subtitles as files (GODO can read subtitles and translate them in the chat) · no voice conversion and no live captions in v1.
 
 ### License
 

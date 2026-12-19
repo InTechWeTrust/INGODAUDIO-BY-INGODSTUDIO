@@ -1,7 +1,8 @@
 // Copyright © 2026 INGODSTUDIO. SPDX-License-Identifier: BUSL-1.1. See LICENSE for the Additional Use Grant.
 
 //! The INGODAUDIO window. Six places on the left (Transcribe & Subtitles, Character Voices, Songs &
-//! BGM, Sound Effects, Library, Settings) and the one job queue on the right. Thai or English.
+//! BGM, Sound Effects, Library, Settings), the one job queue on the right and GODO, the in-app agent,
+//! behind the round button. Thai or English.
 
 use gloo_timers::callback::Interval;
 use ingodaudio_contracts::*;
@@ -11,6 +12,8 @@ use wasm_bindgen::prelude::*;
 use wasm_bindgen_futures::spawn_local;
 use web_sys::{HtmlInputElement, HtmlSelectElement, HtmlTextAreaElement};
 use yew::prelude::*;
+
+mod godo;
 
 #[wasm_bindgen]
 extern "C" {
@@ -285,6 +288,7 @@ pub fn app() -> Html {
                 } }
             </main>
             <QueuePanel jobs={(*jobs).clone()} />
+            <godo::Godo />
         </div>
         </ContextProvider<Shared>>
     }
@@ -1070,9 +1074,19 @@ fn settings_page() -> Html {
                 { l.t(" ยอมรับเงื่อนไข Drama-3 (Fish Audio Community License): ใช้เสียงตัวเองหรือที่ยินยอม ไม่แอบอ้าง ไม่นำผลไปฝึกโมเดลเสียง รายได้ต่ำกว่า 500K USD", " Accept the Drama-3 terms (Fish Audio Community License): own or consented voices, no impersonation, no training voice models on outputs, revenue below USD 500K") }</label></div>
             <div class="row"><label style="min-width:auto"><input type="checkbox" checked={current.accepted.yue2.is_some()} onchange={accept("yue2")} />
                 { l.t(" ยอมรับเงื่อนไข YuE2 (CC BY-NC 4.0 + สิทธิ์ครีเอเตอร์บุคคล): ใช้ในฐานะบุคคล บริษัทต้องขอไลเซนส์เอง", " Accept the YuE2 terms (CC BY-NC 4.0 + individual creator permission): as an individual; companies need their own license") }</label></div>
-            <div class="row"><button class="primary" onclick={save}>{ with("check", l.t("บันทึก", "Save")) }</button>
+            <div class="row"><button class="primary" onclick={save.clone()}>{ with("check", l.t("บันทึก", "Save")) }</button>
                 if *saved { <span class="badge ok">{ l.t("บันทึกแล้ว", "saved") }</span> }</div>
         </div>
+        <godo::BrainCard settings={current.clone()} saved={*saved} save={save.clone()} change={{
+            let (settings, saved) = (settings.clone(), saved.clone());
+            Callback::from(move |brain: BrainSettings| {
+                if let Some(mut s) = (*settings).clone() {
+                    s.brain = brain;
+                    settings.set(Some(s));
+                    saved.set(false);
+                }
+            })
+        }} />
         <div class="card"><h2>{"audio.cpp runtime"}</h2>
             <div class="row">{ match &runtime {
                 Some(path) => html! { <><span class="badge ok">{ ic("check") }</span><span class="path">{ path }</span></> },
